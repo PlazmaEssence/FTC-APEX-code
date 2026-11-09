@@ -18,11 +18,7 @@ import com.qualcomm.robotcore.util.Range;
     @TeleOp(name = "BiobuzzTeleopSebastian", group = "Robot")
 
     public class BiobuzzTeleopSebastian extends LinearOpMode {
-        //    todo private DcMotor intakeMotor;
-        //    todo private boolean toggle = false;
-//    todo private boolean toggle2 = false;
-//    todo private CRServo servoLeft;
-//    todo private CRServo servoRight;
+
 
         boolean sense = true;
         boolean toggle;
