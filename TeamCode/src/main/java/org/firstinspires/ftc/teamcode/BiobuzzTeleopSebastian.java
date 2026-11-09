@@ -13,7 +13,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 //todo 312 rmp motor is 538 ticks.
 
-//todo idk
+//todo
 
     @TeleOp(name = "BiobuzzTeleopSebastian", group = "Robot")
 
