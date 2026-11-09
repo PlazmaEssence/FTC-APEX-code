@@ -189,15 +189,10 @@ import com.qualcomm.robotcore.util.Range;
                 }
                 if (toggle2) {// 4984
                     pollenShooter1(0.6,28 , 1);
+                    servoPollen();
 
-                    if (pollenShooterq == true) {
-                        pollenSorterServo.setPosition(1);
-                    }
 
-                    if (pollenShooterq == false) {
-                        pollenSorterServo.setPosition(0);
 
-                    }
                 }
             }
         }
@@ -244,6 +239,18 @@ import com.qualcomm.robotcore.util.Range;
                 bRD.setPower(0);
                 sleep(250);
             }
+        }//todo servopollen
+            public void servoPollen(){
+                if (pollenShooterq == true) {
+                    pollenSorterServo.setPosition(1);
+                    sleep(250);
+                    pollenShooterq = false;
+
+                }
+
+                if (pollenShooterq == false) {
+                    pollenSorterServo.setPosition(0);
+            }
         }
 
 
@@ -288,8 +295,6 @@ import com.qualcomm.robotcore.util.Range;
                 sleep(250);
                 pollenShooterq = true;
                 sleep(250);
-                pollenShooterq = false;
-
                 set_pollenShooter_zero();
             }
             
