@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import static com.qualcomm.robotcore.hardware.DcMotor.RunMode.RUN_TO_POSITION;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.AnalogInput;
@@ -9,7 +10,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
-
+@Disabled
 
     @TeleOp(name="TeleOpDuncanTrying", group="Robot")
 
@@ -102,7 +103,6 @@ import com.qualcomm.robotcore.util.Range;
                 double drive = -gamepad1.left_stick_y;
                 double strafe = gamepad1.left_stick_x;
                 double rotate = gamepad1.right_stick_x;
-
                 frontLeftPower = Range.clip(drive + strafe - rotate, -0.9, 0.9);
                 frontRightPower = Range.clip(drive - strafe + rotate, -0.9, 0.9);
                 backLeftPower = Range.clip(drive - strafe - rotate, -0.9, 0.9);
@@ -115,7 +115,6 @@ import com.qualcomm.robotcore.util.Range;
 
             }
         }
-
         public void forward(double speed,
                             double ticks,
                             double timeoutS) {
