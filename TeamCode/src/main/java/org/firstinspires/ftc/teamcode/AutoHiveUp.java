@@ -123,7 +123,10 @@ public class AutoHiveUp extends LinearOpMode {
 //        telemetry.addData("Count", count);
 //        telemetry.update();
 
-      shooter();
+
+
+        //Auto();
+        shooter();
         forward(0.4,0.6);
         strafeleft(0.5,1.4);
         forward(0.5,2.7);
@@ -303,8 +306,7 @@ public class AutoHiveUp extends LinearOpMode {
             set_all_motors_zero();
 
 
-
-    }
+        }
 //    public void turn1 ( double speed,
 //                       double ticks,
 //                       double timeoutS){
@@ -341,13 +343,17 @@ public class AutoHiveUp extends LinearOpMode {
 //
 //
 //        }
+    }
 
-//        public void flower( double speed,
-//                            double ticks,
-//                            double timeoutS){
-//        turn1(0,0,0);
+        public void Auto (){
+            shooter();
+            forward(0.4,0.6);
+            strafeleft(0.5,1.4);
+            forward(0.5,2.7);
+            strafeleft(0.5,0.8);
+            straferight(0.2,0.4);
         }
+    }
 
-}
 
 
