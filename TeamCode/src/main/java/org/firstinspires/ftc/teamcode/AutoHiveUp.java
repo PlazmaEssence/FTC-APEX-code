@@ -132,6 +132,7 @@ public class AutoHiveUp extends LinearOpMode {
         shooter();
         forward(0.4, 0.6);
         strafeleft(0.5, 1.4);
+        //todo hello Adam my name is jerome and I am stalking you in your code
         forward(0.5, 2.7);
         strafeleft(0.5, 0.8);
         straferight(0.2, 0.4);
