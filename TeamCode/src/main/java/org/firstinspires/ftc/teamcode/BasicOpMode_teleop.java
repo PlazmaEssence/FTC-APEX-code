@@ -35,12 +35,13 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
-
+import org.firstinspires.ftc.robotcore.external.navigation.Velocity;
 
 
 @TeleOp(name="Basic: teleop", group="Linear OpMode")
@@ -49,6 +50,8 @@ public class BasicOpMode_teleop extends LinearOpMode {
 
     // Declare OpMode members.
     private ElapsedTime runtime = new ElapsedTime();
+
+    private ElapsedTime timer = new ElapsedTime();
     private DcMotor bkLDrive = null;
     private DcMotor bkRDrive = null;
     private DcMotor ftLDrive = null;
@@ -68,7 +71,7 @@ public class BasicOpMode_teleop extends LinearOpMode {
     boolean toggle3 = false;
     boolean toggle4 = false;
 
-    private DcMotor shooterP = null;
+    private DcMotorEx shooterP = null;
     private DcMotor shooterN = null;
 
     boolean toggle5 = false;
@@ -95,7 +98,7 @@ public class BasicOpMode_teleop extends LinearOpMode {
         ftRDrive = hardwareMap.get(DcMotor.class, "frd");
         bkRDrive = hardwareMap.get(DcMotor.class, "brd");
         bkLDrive = hardwareMap.get(DcMotor.class, "bld");
-        shooterP = hardwareMap.get(DcMotor.class, "pS");
+        shooterP = hardwareMap.get(DcMotorEx.class, "pS");
         shooterN = hardwareMap.get(DcMotor.class, "nS");
         intakeS = hardwareMap.get(Servo.class, "InS1");
         sorterP = hardwareMap.get(Servo.class, "sorterP");
@@ -137,6 +140,7 @@ public class BasicOpMode_teleop extends LinearOpMode {
                 }
         if (number == 4){
             intakeS.setPosition(0.4);
+            timer.reset();
             number = 0;
         }
 
@@ -226,6 +230,10 @@ public class BasicOpMode_teleop extends LinearOpMode {
                 shooterP.setPower(0);
             }
 
+if (timer.seconds()==2){
+    intakeS.setPosition(0.8);
+}
+
 
             if (gamepad2.left_trigger > 0) {
                 sorterP.setPosition(0.2);
@@ -281,18 +289,11 @@ public class BasicOpMode_teleop extends LinearOpMode {
 //                intake.setPower(-0.8);
 //            } else {
 //                intake.setPower(0);
-//            }
-
-
-
-
-
-
-
+//
+shooterP.setVelocity(6000);
 
 
         }
 
 
     }
-}

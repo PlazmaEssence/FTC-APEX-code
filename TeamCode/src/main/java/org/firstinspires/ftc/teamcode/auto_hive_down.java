@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -25,8 +26,8 @@ public class auto_hive_down extends LinearOpMode {
     private Servo intakeS1 = null;
     int count = 0;
 
-
-    // Sensor scale: 3.3V corresponds to 1000 mm
+int velocity = (2500/60*28);
+// Sensor scale: 3.3V corresponds to 1000 mm
     private static final double MAX_VOLTS = 3.3;
     private static final double MAX_DISTANCE_MM = 1000.0;
 
@@ -37,7 +38,7 @@ public class auto_hive_down extends LinearOpMode {
     private DcMotor fLD = null;
     private DcMotor fRD = null;
 
-
+    private DcMotorEx test = null;
     private DcMotor intake = null;
 
 
@@ -71,7 +72,7 @@ public class auto_hive_down extends LinearOpMode {
         telemetry.addData("Status", "Ready to run");    //
         telemetry.update();
 
-
+        test = hardwareMap.get(DcMotorEx.class, "test");
         intake = hardwareMap.get(DcMotor.class, "intake");
         laserAnalog = hardwareMap.get(AnalogInput.class, "laserAnalogInput");
         intakeS1 = hardwareMap.get(Servo.class, "InS1");
@@ -127,8 +128,7 @@ public class auto_hive_down extends LinearOpMode {
         // forward(0.1, 538, 10);
 
 
-        movment(0.2, 1500,5
-        );
+       test1(velocity, 10000000,8);
 
 
     }
@@ -285,42 +285,32 @@ public class auto_hive_down extends LinearOpMode {
 
     }
 
-//    public void turn1(double speed,
-//                      double ticks,
-//                      double timeoutS) {
-//        int newTarget;
-//
-//        newTarget = fLD.getCurrentPosition() - (int) (ticks);
-//        fLD.setTargetPosition(newTarget);
-//        newTarget = fRD.getCurrentPosition() + (int) (ticks);
-//        fRD.setTargetPosition(newTarget);
-//        newTarget = bLD.getCurrentPosition() - (int) (ticks);
-//        bLD.setTargetPosition(newTarget);
-//        newTarget = bRD.getCurrentPosition() + (int) (ticks);
-//        bRD.setTargetPosition(newTarget);
-//
-//        fLD.setMode(RUN_TO_POSITION);
-//        fRD.setMode(RUN_TO_POSITION);
-//        bLD.setMode(RUN_TO_POSITION);
-//        bRD.setMode(RUN_TO_POSITION);
-//        runtime.reset();
-//
-//        fLD.setPower(Math.abs(speed));
-//        fRD.setPower(Math.abs(speed));
-//        bLD.setPower(Math.abs(speed));
-//        bRD.setPower(Math.abs(speed));
-//
-//        while (opModeIsActive() &&
-//                (runtime.seconds() < timeoutS) &&
-//                (fLD.isBusy())) {
-//            telemetry.addData("Running to", " %7d", newTarget);
-//            telemetry.addData("Currently at ", fLD.getCurrentPosition());
-//            telemetry.update();
-//        }
-//        set_all_motors_zero();
-//
-//
-//    }
+    public void test1(double velocity,
+                      double ticks,
+                      double timeoutS) {
+        int newTarget;
+
+        newTarget = test.getCurrentPosition() + (int) (ticks);
+        test.setTargetPosition(newTarget);
+
+        test.setMode(RUN_TO_POSITION);
+
+        runtime.reset();
+
+        test.setVelocity(velocity);
+
+        while (opModeIsActive() &&
+                (runtime.seconds() < timeoutS) &&
+                (test.isBusy())) {
+            telemetry.addData("Running to", " %7d", newTarget);
+            telemetry.addData("Currently at ", test.getCurrentPosition());
+            telemetry.addData("velocity", test.getVelocity()*60/28);
+            telemetry.update();
+        }
+        set_all_motors_zero();
+
+
+    }
 
 
 
