@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -22,7 +23,8 @@ public class AutoHiveUp extends LinearOpMode {
 
     boolean sense = true;
     boolean toggle;
-
+// todo maybe 3500/60 * 28
+  double velocity = 2500/60 * 28 ;
 
     private AnalogInput laserAnalog;
     private Servo intakeS1 = null;
@@ -35,13 +37,13 @@ public class AutoHiveUp extends LinearOpMode {
 
     double target_distance;
     private ElapsedTime runtime = new ElapsedTime();
-    private DcMotor bLD = null;
-    private DcMotor bRD = null;
-    private DcMotor fLD = null;
-    private DcMotor fRD = null;
+    private DcMotorEx bLD = null;
+    private DcMotorEx bRD = null;
+    private DcMotorEx fLD = null;
+    private DcMotorEx fRD = null;
 
 
-    private DcMotor intake = null;
+    private DcMotorEx intake = null;
 
 
     private Servo pollenSorterServo = null;
@@ -62,8 +64,8 @@ public class AutoHiveUp extends LinearOpMode {
     double rotate;
 
     // boolean toggle = false;
-    private DcMotor pollenShooter = null;
-    private DcMotor nectarShooter = null;
+    private DcMotorEx pollenShooter = null;
+    private DcMotorEx nectarShooter = null;
 
 
     static final double FORWARD_SPEED = 0.5;
@@ -75,15 +77,15 @@ public class AutoHiveUp extends LinearOpMode {
         telemetry.update();
 
 
-        intake = hardwareMap.get(DcMotor.class, "intake");
+        intake = hardwareMap.get(DcMotorEx.class, "intake");
         laserAnalog = hardwareMap.get(AnalogInput.class, "laserAnalogInput");
         intakeS1 = hardwareMap.get(Servo.class, "InS1");
-        fLD = hardwareMap.get(DcMotor.class, "fld");
-        fRD = hardwareMap.get(DcMotor.class, "frd");
-        bLD = hardwareMap.get(DcMotor.class, "bld");
-        bRD = hardwareMap.get(DcMotor.class, "brd");
-        pollenShooter = hardwareMap.get(DcMotor.class, "pS");
-        nectarShooter = hardwareMap.get(DcMotor.class, "nS");
+        fLD = hardwareMap.get(DcMotorEx.class, "fld");
+        fRD = hardwareMap.get(DcMotorEx.class, "frd");
+        bLD = hardwareMap.get(DcMotorEx.class, "bld");
+        bRD = hardwareMap.get(DcMotorEx.class, "brd");
+        pollenShooter = hardwareMap.get(DcMotorEx.class, "test");
+        nectarShooter = hardwareMap.get(DcMotorEx.class, "nS");
         pollenSorterServo = hardwareMap.get(Servo.class, "sorterP");
         nectarSorterServo = hardwareMap.get(Servo.class, "sorterN");
 
@@ -135,7 +137,8 @@ public class AutoHiveUp extends LinearOpMode {
 //        back(0.5, 538,3);
 //        strafeleft(0.5, 0.8);
 //        straferight(0.2, 0.4);
-        forward(0.2, 179,3);
+      //  forward(0.2, 179,3);
+        shootertest(velocity,1000000000,30);
 
     }
 
@@ -332,31 +335,42 @@ public class AutoHiveUp extends LinearOpMode {
     }
 
 
-    public void turnLeft(double speed,
-                         double driveTime) {
-   //todo idk if works yet.
+    public void turnLeft(double ticks,
+        double speed,
+        double timeoutS){
+        int newTarget;
 
+        newTarget = fLD.getCurrentPosition() + (int) (ticks);
+        fLD.setTargetPosition(newTarget);
+        newTarget = fRD.getCurrentPosition() + (int) (ticks);
+        fRD.setTargetPosition(newTarget);
+        newTarget = bLD.getCurrentPosition() + (int) (ticks);
+        bLD.setTargetPosition(newTarget);
+        newTarget = bRD.getCurrentPosition() + (int) (ticks);
+        bRD.setTargetPosition(newTarget);
 
-            fLD.setPower(-Math.abs(speed));
-            fRD.setPower(Math.abs(speed));
-            bLD.setPower(-Math.abs(speed));
-            bRD.setPower(Math.abs(speed));
+        fLD.setMode(RUN_TO_POSITION);
+        fRD.setMode(RUN_TO_POSITION);
+        bLD.setMode(RUN_TO_POSITION);
+        bRD.setMode(RUN_TO_POSITION);
+        runtime.reset();
 
-            fLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-            fRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-            bLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-            bRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-            runtime.reset();
-            while (opModeIsActive() &&
-                    (runtime.seconds() < driveTime)) {
-                telemetry.addData("Runtime", runtime.milliseconds());
-                telemetry.update();
+        fLD.setPower(Math.abs(speed));
+        fRD.setPower(Math.abs(speed));
+        bLD.setPower(Math.abs(speed));
+        bRD.setPower(Math.abs(speed));
 
-            }
-            set_all_motors_zero();
-
-
+        while (opModeIsActive() &&
+                (runtime.seconds() < timeoutS) &&
+                (fLD.isBusy())) {
+            telemetry.addData("Running to", " %7d", newTarget);
+            telemetry.addData("Currently at ", fLD.getCurrentPosition());
+            telemetry.update();
         }
+        set_all_motors_zero();
+
+
+    }
 
 
 //        public void Auto() {
@@ -406,26 +420,37 @@ public class AutoHiveUp extends LinearOpMode {
 
 
     }
-    public void turnRight(double speed,
-                         double driveTime) {
-        //todo idk if works yet.
+    public void turnRight(double ticks,
+        double speed,
+        double timeoutS){
+        int newTarget;
 
+        newTarget = fLD.getCurrentPosition() + (int) (ticks);
+        fLD.setTargetPosition(newTarget);
+        newTarget = fRD.getCurrentPosition() + (int) (ticks);
+        fRD.setTargetPosition(newTarget);
+        newTarget = bLD.getCurrentPosition() + (int) (ticks);
+        bLD.setTargetPosition(newTarget);
+        newTarget = bRD.getCurrentPosition() + (int) (ticks);
+        bRD.setTargetPosition(newTarget);
+
+        fLD.setMode(RUN_TO_POSITION);
+        fRD.setMode(RUN_TO_POSITION);
+        bLD.setMode(RUN_TO_POSITION);
+        bRD.setMode(RUN_TO_POSITION);
+        runtime.reset();
 
         fLD.setPower(Math.abs(speed));
-        fRD.setPower(-Math.abs(speed));
+        fRD.setPower(Math.abs(speed));
         bLD.setPower(Math.abs(speed));
-        bRD.setPower(-Math.abs(speed));
+        bRD.setPower(Math.abs(speed));
 
-        fLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        fRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        bLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        bRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        runtime.reset();
         while (opModeIsActive() &&
-                (runtime.seconds() < driveTime)) {
-            telemetry.addData("Runtime", runtime.milliseconds());
+                (runtime.seconds() < timeoutS) &&
+                (fLD.isBusy())) {
+            telemetry.addData("Running to", " %7d", newTarget);
+            telemetry.addData("Currently at ", fLD.getCurrentPosition());
             telemetry.update();
-
         }
         set_all_motors_zero();
 
@@ -534,6 +559,32 @@ public class AutoHiveUp extends LinearOpMode {
             telemetry.update();
         }
         set_all_motors_zero();
+
+
+    }
+    public void shootertest(double Velocity,
+                            double ticks,
+                            double timeoutS){
+        int newTarget;
+
+        newTarget = pollenShooter.getCurrentPosition() - (int) (ticks);
+        pollenShooter.setTargetPosition(newTarget);
+
+        pollenShooter.setMode(RUN_TO_POSITION);
+        runtime.reset();
+
+        pollenShooter.setVelocity(Math.abs(Velocity));
+
+
+        while (opModeIsActive() &&
+                (runtime.seconds() < timeoutS) &&
+                (pollenShooter.isBusy())) {
+            telemetry.addData("Running to Velocity", " %5d", newTarget);
+            telemetry.addData("Currently Velocity at", pollenShooter.getVelocity()*60/28);
+            telemetry.update();
+        }
+        set_all_motors_zero();
+
 
 
     }
