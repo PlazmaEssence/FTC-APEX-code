@@ -7,7 +7,6 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -16,15 +15,11 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 //todo the line that is the same as the hive fram.
 public class AutoHiveUp extends LinearOpMode {
-//todo 1053 forward
-//    strafeRight 960 about one field tile.
-//   strafeLeft 951
 
 
     boolean sense = true;
     boolean toggle;
-// todo maybe 3500/60 * 28
-  double velocity = 2500/60 * 28 ;
+
 
     private AnalogInput laserAnalog;
     private Servo intakeS1 = null;
@@ -37,13 +32,13 @@ public class AutoHiveUp extends LinearOpMode {
 
     double target_distance;
     private ElapsedTime runtime = new ElapsedTime();
-    private DcMotorEx bLD = null;
-    private DcMotorEx bRD = null;
-    private DcMotorEx fLD = null;
-    private DcMotorEx fRD = null;
+    private DcMotor bLD = null;
+    private DcMotor bRD = null;
+    private DcMotor fLD = null;
+    private DcMotor fRD = null;
 
 
-    private DcMotorEx intake = null;
+    private DcMotor intake = null;
 
 
     private Servo pollenSorterServo = null;
@@ -64,8 +59,8 @@ public class AutoHiveUp extends LinearOpMode {
     double rotate;
 
     // boolean toggle = false;
-    private DcMotorEx pollenShooter = null;
-    private DcMotorEx nectarShooter = null;
+    private DcMotor pollenShooter = null;
+    private DcMotor nectarShooter = null;
 
 
     static final double FORWARD_SPEED = 0.5;
@@ -77,28 +72,31 @@ public class AutoHiveUp extends LinearOpMode {
         telemetry.update();
 
 
-        intake = hardwareMap.get(DcMotorEx.class, "intake");
+        intake = hardwareMap.get(DcMotor.class, "intake");
         laserAnalog = hardwareMap.get(AnalogInput.class, "laserAnalogInput");
         intakeS1 = hardwareMap.get(Servo.class, "InS1");
-        fLD = hardwareMap.get(DcMotorEx.class, "fld");
-        fRD = hardwareMap.get(DcMotorEx.class, "frd");
-        bLD = hardwareMap.get(DcMotorEx.class, "bld");
-        bRD = hardwareMap.get(DcMotorEx.class, "brd");
-        pollenShooter = hardwareMap.get(DcMotorEx.class, "test");
-        nectarShooter = hardwareMap.get(DcMotorEx.class, "nS");
+        fLD = hardwareMap.get(DcMotor.class, "fld");
+        fRD = hardwareMap.get(DcMotor.class, "frd");
+        bLD = hardwareMap.get(DcMotor.class, "bld");
+        bRD = hardwareMap.get(DcMotor.class, "brd");
+        pollenShooter = hardwareMap.get(DcMotor.class, "pS");
+        nectarShooter = hardwareMap.get(DcMotor.class, "nS");
         pollenSorterServo = hardwareMap.get(Servo.class, "sorterP");
         nectarSorterServo = hardwareMap.get(Servo.class, "sorterN");
 
 
         fLD.setDirection(DcMotor.Direction.REVERSE);
-        fRD.setDirection(DcMotor.Direction.FORWARD);
-        bLD.setDirection(DcMotor.Direction.REVERSE);
+        fRD.setDirection(DcMotor.Direction.REVERSE);
+        bLD.setDirection(DcMotor.Direction.FORWARD);
         bRD.setDirection(DcMotor.Direction.FORWARD);
         intake.setDirection(DcMotor.Direction.FORWARD);
         pollenShooter.setDirection(DcMotor.Direction.REVERSE);
         nectarShooter.setDirection(DcMotor.Direction.FORWARD);
 
-        
+        fLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        fRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        bLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        bRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         waitForStart();
 
@@ -131,14 +129,12 @@ public class AutoHiveUp extends LinearOpMode {
 
         //Auto_flower();
         //Auto();
-//        shooter();
-//        back(0.4, 538,3);
-//        strafeleft(0.5,);
-//        back(0.5, 538,3);
-//        strafeleft(0.5, 0.8);
-//        straferight(0.2, 0.4);
-      //  forward(0.2, 179,3);
-        shootertest(velocity,1000000000,30);
+        shooter();
+        forward(0.4, 0.6);
+        strafeleft(0.5, 1.4);
+        forward(0.5, 2.7);
+        strafeleft(0.5, 0.8);
+        straferight(0.2, 0.4);
 
     }
 
@@ -196,32 +192,32 @@ public class AutoHiveUp extends LinearOpMode {
 //
 //        }
     //  }
-//    public void forward(double speed,
-//                        double driveTime) {
-//
-//        //DcMotor.RunMode runToPosition = RUN_TO_POSITION;
-//        if (opModeIsActive()) {
-//
-//            fLD.setPower(-Math.abs(speed));
-//            fRD.setPower(-Math.abs(speed));
-//            bLD.setPower(-Math.abs(speed));
-//            bRD.setPower(-Math.abs(speed));
-//
-//            fLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-//            fRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-//            bLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-//            bRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-//            runtime.reset();
-//            while (opModeIsActive() &&
-//                    (runtime.seconds() < driveTime)) {
-//                telemetry.addData("Runtime", runtime.milliseconds());
-//                telemetry.update();
-//
-//            }
-//            set_all_motors_zero();
-//
-//        }
-    //}
+    public void forward(double speed,
+                        double driveTime) {
+
+        //DcMotor.RunMode runToPosition = RUN_TO_POSITION;
+        if (opModeIsActive()) {
+
+            fLD.setPower(-Math.abs(speed));
+            fRD.setPower(-Math.abs(speed));
+            bLD.setPower(-Math.abs(speed));
+            bRD.setPower(-Math.abs(speed));
+
+            fLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            fRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            bLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            bRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            runtime.reset();
+            while (opModeIsActive() &&
+                    (runtime.seconds() < driveTime)) {
+                telemetry.addData("Runtime", runtime.milliseconds());
+                telemetry.update();
+
+            }
+            set_all_motors_zero();
+
+        }
+    }
 
 
     public void shooter() {
@@ -260,157 +256,123 @@ public class AutoHiveUp extends LinearOpMode {
         bLD.setPower(0);
     }
 
-    public void straferight(double ticks,
-        double speed,
-        double timeoutS){
-        int newTarget;
+    public void straferight(double speed, double driveTime) {
 
-        newTarget = fLD.getCurrentPosition() + (int) (ticks);
-        fLD.setTargetPosition(newTarget);
-        newTarget = fRD.getCurrentPosition() + (int) (ticks);
-        fRD.setTargetPosition(newTarget);
-        newTarget = bLD.getCurrentPosition() + (int) (ticks);
-        bLD.setTargetPosition(newTarget);
-        newTarget = bRD.getCurrentPosition() + (int) (ticks);
-        bRD.setTargetPosition(newTarget);
+        if (opModeIsActive()) {
 
-        fLD.setMode(RUN_TO_POSITION);
-        fRD.setMode(RUN_TO_POSITION);
-        bLD.setMode(RUN_TO_POSITION);
-        bRD.setMode(RUN_TO_POSITION);
-        runtime.reset();
+            fLD.setPower(-Math.abs(speed));
+            fRD.setPower(Math.abs(speed));
+            bLD.setPower(Math.abs(speed));
+            bRD.setPower(-Math.abs(speed));
 
-        fLD.setPower(Math.abs(speed));
-        fRD.setPower(Math.abs(speed));
-        bLD.setPower(Math.abs(speed));
-        bRD.setPower(Math.abs(speed));
+            fLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            fRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            bLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            bRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            runtime.reset();
+            while (opModeIsActive() &&
+                    (runtime.seconds() < driveTime)) {
+                telemetry.addData("Runtime", runtime.milliseconds());
+                telemetry.update();
 
-        while (opModeIsActive() &&
-                (runtime.seconds() < timeoutS) &&
-                (fLD.isBusy())) {
-            telemetry.addData("Running to", " %7d", newTarget);
-            telemetry.addData("Currently at ", fLD.getCurrentPosition());
-            telemetry.update();
+            }
+            set_all_motors_zero();
+
+
         }
-        set_all_motors_zero();
+    }
+
+    public void strafeleft(double speed, double driveTime) {
+
+        if (opModeIsActive()) {
+
+            fLD.setPower(Math.abs(speed));
+            fRD.setPower(-Math.abs(speed));
+            bLD.setPower(-Math.abs(speed));
+            bRD.setPower(Math.abs(speed));
+
+            fLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            fRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            bLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            bRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            runtime.reset();
+            while (opModeIsActive() &&
+                    (runtime.seconds() < driveTime)) {
+                telemetry.addData("Runtime", runtime.milliseconds());
+                telemetry.update();
+
+            }
+            set_all_motors_zero();
+
+
+        }
+    }
+
+    public void turnLeft(double speed,
+                         double driveTime) {
+   //todo idk if works yet.
+
+
+            fLD.setPower(-Math.abs(speed));
+            fRD.setPower(Math.abs(speed));
+            bLD.setPower(-Math.abs(speed));
+            bRD.setPower(Math.abs(speed));
+
+            fLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            fRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            bLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            bRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+            runtime.reset();
+            while (opModeIsActive() &&
+                    (runtime.seconds() < driveTime)) {
+                telemetry.addData("Runtime", runtime.milliseconds());
+                telemetry.update();
+
+            }
+            set_all_motors_zero();
+
+
+        }
+
+
+        public void Auto() {
+                //todo idk if works
+
+             shooter();
+        forward(0.4, 0.6);
+        strafeleft(0.5, 1.4);
+        forward(0.5, 2.7);
+        strafeleft(0.5, 0.8);
+        straferight(0.2, 0.4);
 
 
     }
 
 
-    public void strafeleft(double speed,double ticks,
-    double timeoutS){
-        int newTarget;
 
-        newTarget = fLD.getCurrentPosition() + (int) (ticks);
-        fLD.setTargetPosition(newTarget);
-        newTarget = fRD.getCurrentPosition() + (int) (ticks);
-        fRD.setTargetPosition(newTarget);
-        newTarget = bLD.getCurrentPosition() + (int) (ticks);
-        bLD.setTargetPosition(newTarget);
-        newTarget = bRD.getCurrentPosition() + (int) (ticks);
-        bRD.setTargetPosition(newTarget);
-
-        fLD.setMode(RUN_TO_POSITION);
-        fRD.setMode(RUN_TO_POSITION);
-        bLD.setMode(RUN_TO_POSITION);
-        bRD.setMode(RUN_TO_POSITION);
-        runtime.reset();
-
-        fLD.setPower(Math.abs(speed));
-        fRD.setPower(Math.abs(speed));
-        bLD.setPower(Math.abs(speed));
-        bRD.setPower(Math.abs(speed));
-
-        while (opModeIsActive() &&
-                (runtime.seconds() < timeoutS) &&
-                (fLD.isBusy())) {
-            telemetry.addData("Running to", " %7d", newTarget);
-            telemetry.addData("Currently at ", fLD.getCurrentPosition());
-            telemetry.update();
+        public void Auto_flower () {
+            //todo idk if works
+            shooter();
+            forward(0.4, 0.6);
+            strafeleft(0.5, 1.4);
+            sleep(2000);
+            turnLeft(0.3, 0.4);
+            sleep(2000);
+            //todo idk if intakeS1.setPosition(0.2); is the right one it might be intakeS1.setPosition(0.8); btw i am writing this and peting my dog
+            intakeS1.setPosition(0.2);
+            //  intakeS1.setPosition(0.8);
+            sleep(2000);
+            forwardintake(0.5,0.3);
+            sleep(2000);
+            intakevoid();
+            forward(0.5,0.3);
+            sleep(2000);
+            turnRight(0.3,0.4);
+            sleep(2000);
+            forward(0.5, 2.7);
+            strafeleft(0.5, 0.8);
+            straferight(0.2, 0.4);
         }
-        set_all_motors_zero();
-
-
-    }
-
-
-    public void turnLeft(double ticks,
-        double speed,
-        double timeoutS){
-        int newTarget;
-
-        newTarget = fLD.getCurrentPosition() + (int) (ticks);
-        fLD.setTargetPosition(newTarget);
-        newTarget = fRD.getCurrentPosition() + (int) (ticks);
-        fRD.setTargetPosition(newTarget);
-        newTarget = bLD.getCurrentPosition() + (int) (ticks);
-        bLD.setTargetPosition(newTarget);
-        newTarget = bRD.getCurrentPosition() + (int) (ticks);
-        bRD.setTargetPosition(newTarget);
-
-        fLD.setMode(RUN_TO_POSITION);
-        fRD.setMode(RUN_TO_POSITION);
-        bLD.setMode(RUN_TO_POSITION);
-        bRD.setMode(RUN_TO_POSITION);
-        runtime.reset();
-
-        fLD.setPower(Math.abs(speed));
-        fRD.setPower(Math.abs(speed));
-        bLD.setPower(Math.abs(speed));
-        bRD.setPower(Math.abs(speed));
-
-        while (opModeIsActive() &&
-                (runtime.seconds() < timeoutS) &&
-                (fLD.isBusy())) {
-            telemetry.addData("Running to", " %7d", newTarget);
-            telemetry.addData("Currently at ", fLD.getCurrentPosition());
-            telemetry.update();
-        }
-        set_all_motors_zero();
-
-
-    }
-
-
-//        public void Auto() {
-//                //todo idk if works
-//
-//             shooter();
-//        forward(0.4, 0.6);
-//        strafeleft(0.5, 1.4);
-//        forward(0.5, 2.7);
-//        strafeleft(0.5, 0.8);
-//        straferight(0.2, 0.4);
-//
-//
-//    }
-
-
-
-//        public void Auto_flower () {
-//            //todo idk if works
-//            shooter();
-//            forward(0.4, 0.6);
-//            strafeleft(0.5, 1.4);
-//            sleep(2000);
-//            turnLeft(0.3, 0.4);
-//            sleep(2000);
-//            //todo idk if intakeS1.setPosition(0.2); is the right one it might be intakeS1.setPosition(0.8); btw i am writing this and peting my dog
-//            intakeS1.setPosition(0.2);
-//            //  intakeS1.setPosition(0.8);
-//            sleep(2000);
-//            forward(0.5,0.3);
-//            sleep(2000);
-//            intakevoid();
-//            forward(0.5,538,3);
-//            sleep(2000);
-//            turnRight(0.3,0.4);
-//            sleep(2000);
-//            forward(0.5, 538,3);
-//            strafeleft(0.5, 0.8);
-//            straferight(0.2, 0.4);
-     //   }
     public void intakevoid() {
         //todo idk if works yet.
 
@@ -420,173 +382,85 @@ public class AutoHiveUp extends LinearOpMode {
 
 
     }
-    public void turnRight(double ticks,
-        double speed,
-        double timeoutS){
-        int newTarget;
+    public void turnRight(double speed,
+                         double driveTime) {
+        //todo idk if works yet.
 
-        newTarget = fLD.getCurrentPosition() + (int) (ticks);
-        fLD.setTargetPosition(newTarget);
-        newTarget = fRD.getCurrentPosition() + (int) (ticks);
-        fRD.setTargetPosition(newTarget);
-        newTarget = bLD.getCurrentPosition() + (int) (ticks);
-        bLD.setTargetPosition(newTarget);
-        newTarget = bRD.getCurrentPosition() + (int) (ticks);
-        bRD.setTargetPosition(newTarget);
 
-        fLD.setMode(RUN_TO_POSITION);
-        fRD.setMode(RUN_TO_POSITION);
-        bLD.setMode(RUN_TO_POSITION);
-        bRD.setMode(RUN_TO_POSITION);
+        fLD.setPower(Math.abs(speed));
+        fRD.setPower(-Math.abs(speed));
+        bLD.setPower(Math.abs(speed));
+        bRD.setPower(-Math.abs(speed));
+
+        fLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        fRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        bLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        bRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         runtime.reset();
+        while (opModeIsActive() &&
+                (runtime.seconds() < driveTime)) {
+            telemetry.addData("Runtime", runtime.milliseconds());
+            telemetry.update();
+
+        }
+        set_all_motors_zero();
+
+
+    }
+    public void forwardintake(double speed,
+                         double driveTime) {
+        //todo idk if works yet.
+
 
         fLD.setPower(Math.abs(speed));
         fRD.setPower(Math.abs(speed));
         bLD.setPower(Math.abs(speed));
         bRD.setPower(Math.abs(speed));
 
+        fLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        fRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        bLD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        bRD.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        runtime.reset();
         while (opModeIsActive() &&
-                (runtime.seconds() < timeoutS) &&
-                (fLD.isBusy())) {
-            telemetry.addData("Running to", " %7d", newTarget);
-            telemetry.addData("Currently at ", fLD.getCurrentPosition());
+                (runtime.seconds() < driveTime)) {
+            telemetry.addData("Runtime", runtime.milliseconds());
             telemetry.update();
+
         }
         set_all_motors_zero();
 
 
     }
-    public void back(double speed,
-                              double ticks,
-                              double timeoutS){
-        int newTarget;
-
-        newTarget = fLD.getCurrentPosition() + (int) (ticks);
-        fLD.setTargetPosition(newTarget);
-        newTarget = fRD.getCurrentPosition() + (int) (ticks);
-        fRD.setTargetPosition(newTarget);
-        newTarget = bLD.getCurrentPosition() + (int) (ticks);
-        bLD.setTargetPosition(newTarget);
-        newTarget = bRD.getCurrentPosition() + (int) (ticks);
-        bRD.setTargetPosition(newTarget);
-
-        fLD.setMode(RUN_TO_POSITION);
-        fRD.setMode(RUN_TO_POSITION);
-        bLD.setMode(RUN_TO_POSITION);
-        bRD.setMode(RUN_TO_POSITION);
-        runtime.reset();
-
-        fLD.setPower(Math.abs(speed));
-        fRD.setPower(Math.abs(speed));
-        bLD.setPower(Math.abs(speed));
-        bRD.setPower(Math.abs(speed));
-
-        while (opModeIsActive() &&
-                (runtime.seconds() < timeoutS) &&
-                (fLD.isBusy())) {
-            telemetry.addData("Running to", " %7d", newTarget);
-            telemetry.addData("Currently at ", fLD.getCurrentPosition());
-            telemetry.update();
-        }
-        set_all_motors_zero();
-
-
-    }
-//    public void Auto_flower_shoot_again () {
-//        //todo idk if works
-//        shooter();
-//        forward(0.4, 0.6);
-//        strafeleft(0.5, 1.4);
-//        sleep(2000);
-//        turnLeft(0.3, 0.4);
-//        sleep(2000);
-//        //todo idk if intakeS1.setPosition(0.2); is the right one it might be intakeS1.setPosition(0.8);
-//        intakeS1.setPosition(0.2);
-//        //  intakeS1.setPosition(0.8);
-//        sleep(2000);
-//        forward(0.5,0.3,3);
-//        sleep(2000);
-//        intakevoid();
-//        forward(0.2,538,3);
-//        sleep(2000);
-//        turnRight(0.3,0.4);
-//        sleep(2000);
-//        straferight(0.5, 1.4);
-//        forward(0.2, 0.6,3);
-//        sleep(2000);
-//        shooter();
-//        sleep(2000);
-//        forward(0.2,538,3);
-//        strafeleft(0.5, 1.4);
-//        forward(0.5, 538,3);
-//        strafeleft(0.5, 0.8);
-//        straferight(0.2, 0.4);
-//    }
-   public void forward(double speed,
-    double ticks,
-    double timeoutS){
-        int newTarget;
-
-        newTarget = fLD.getCurrentPosition() + (int) (ticks);
-        fLD.setTargetPosition(newTarget);
-        newTarget = fRD.getCurrentPosition() - (int) (ticks);
-        fRD.setTargetPosition(newTarget);
-        newTarget = bLD.getCurrentPosition() + (int) (ticks);
-        bLD.setTargetPosition(newTarget);
-        newTarget = bRD.getCurrentPosition() - (int) (ticks);
-        bRD.setTargetPosition(newTarget);
-
-        fLD.setMode(RUN_TO_POSITION);
-        fRD.setMode(RUN_TO_POSITION);
-        bLD.setMode(RUN_TO_POSITION);
-        bRD.setMode(RUN_TO_POSITION);
-        runtime.reset();
-
-        fLD.setPower(Math.abs(speed));
-        fRD.setPower(Math.abs(speed));
-        bLD.setPower(Math.abs(speed));
-        bRD.setPower(Math.abs(speed));
-
-        while (opModeIsActive() &&
-                (runtime.seconds() < timeoutS) &&
-                (fLD.isBusy())) {
-            telemetry.addData("Running to", " %7d", newTarget);
-            telemetry.addData("Currently at ", fLD.getCurrentPosition());
-            telemetry.addData("Currently at ", fRD.getCurrentPosition());
-            telemetry.addData("Currently at ", bLD.getCurrentPosition());
-            telemetry.addData("Currently at ", bRD.getCurrentPosition());
-            telemetry.update();
-            telemetry.update();
-        }
-        set_all_motors_zero();
-
-
-    }
-    public void shootertest(double Velocity,
-                            double ticks,
-                            double timeoutS){
-        int newTarget;
-
-        newTarget = pollenShooter.getCurrentPosition() - (int) (ticks);
-        pollenShooter.setTargetPosition(newTarget);
-
-        pollenShooter.setMode(RUN_TO_POSITION);
-        runtime.reset();
-
-        pollenShooter.setVelocity(Math.abs(Velocity));
-
-
-        while (opModeIsActive() &&
-                (runtime.seconds() < timeoutS) &&
-                (pollenShooter.isBusy())) {
-            telemetry.addData("Running to Velocity", " %5d", newTarget);
-            telemetry.addData("Currently Velocity at", pollenShooter.getVelocity()*60/28);
-            telemetry.update();
-        }
-        set_all_motors_zero();
-
-
-
+    public void Auto_flower_shoot_again () {
+        //todo idk if works
+        shooter();
+        forward(0.4, 0.6);
+        strafeleft(0.5, 1.4);
+        sleep(2000);
+        turnLeft(0.3, 0.4);
+        sleep(2000);
+        //todo idk if intakeS1.setPosition(0.2); is the right one it might be intakeS1.setPosition(0.8);
+        intakeS1.setPosition(0.2);
+        //  intakeS1.setPosition(0.8);
+        sleep(2000);
+        forwardintake(0.5,0.3);
+        sleep(2000);
+        intakevoid();
+        forward(0.5,0.3);
+        sleep(2000);
+        turnRight(0.3,0.4);
+        sleep(2000);
+        straferight(0.5, 1.4);
+        forwardintake(0.4, 0.6);
+        sleep(2000);
+        shooter();
+        sleep(2000);
+        forward(0.4, 0.6);
+        strafeleft(0.5, 1.4);
+        forwardintake(0.5, 2.7);
+        strafeleft(0.5, 0.8);
+        straferight(0.2, 0.4);
     }
 }
 

@@ -1,31 +1,40 @@
 package org.firstinspires.ftc.teamcode;
 
 import static com.qualcomm.robotcore.hardware.DcMotor.RunMode.RUN_TO_POSITION;
+import static com.qualcomm.robotcore.hardware.DcMotor.RunMode.RUN_USING_ENCODER;
 
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
-@Disabled
+
 
     @TeleOp(name="TeleOpDuncanTrying", group="Robot")
 
     public class biobuzzTeleopDuncan extends LinearOpMode {
-        //    todo private DcMotor intakeMotor;
+        //    todo private DcM otor intakeMotor;
         //    todo private boolean toggle = false;
 //    todo private boolean toggle2 = false;
 //    todo private CRServo servoLeft;
 //    todo private CRServo servoRight;
+        int count = 4;
+        boolean sense = true;
+
         private AnalogInput laserAnalog;
+
         private DcMotor frontLeftDrive = null;
         private DcMotor frontRightDrive = null;
         private boolean toggle = false;
         private DcMotor backLeftDrive = null;
         private DcMotor backRightDrive = null;
+        private DcMotor intake;
+
+        private DcMotorEx shooter;
         // final double strafe;
 
         // {
@@ -45,6 +54,7 @@ import com.qualcomm.robotcore.util.Range;
         private static final double MAX_DISTANCE_MM = 1000.0;
         double target_distance;
 
+
 //    todo static final double INTAKE_SPEED = 1.0;
 //    todo static final double leftServoSpeed = 1.0;
 //    todo static final double rightServoSpeed = 1.0;
@@ -57,15 +67,21 @@ import com.qualcomm.robotcore.util.Range;
 //        backRightDrive.setPower(FORWARD_SPEED);
 //        backLeftDrive.setPower(FORWARD_SPEED);
             laserAnalog = hardwareMap.get(AnalogInput.class, "laserAnalogInput");
-            frontLeftDrive = hardwareMap.get(DcMotor.class, "FLD");
-            frontRightDrive = hardwareMap.get(DcMotor.class, "FRD");
-            backLeftDrive = hardwareMap.get(DcMotor.class, "BLD");
-            backRightDrive = hardwareMap.get(DcMotor.class, "BRD");
+            frontLeftDrive = hardwareMap.get(DcMotor.class, "fld");
+            intake = hardwareMap.get(DcMotor.class, "intake");
+            frontRightDrive = hardwareMap.get(DcMotor.class, "frd");
+            backLeftDrive = hardwareMap.get(DcMotor.class, "bld");
+            backRightDrive = hardwareMap.get(DcMotor.class, "brd");
+
+            shooter = hardwareMap.get(DcMotorEx.class, "pS");
+            shooter.setMode(RUN_USING_ENCODER);
+
 //       todo intakeMotor = hardwareMap.get(DcMotor.class, "Intake");
 //        servoLeft = hardwareMap.get(CRServo.class, "sL");
 //        servoRight = hardwareMap.get(CRServo.class, "sR");
 
             frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+            intake.setDirection(DcMotor.Direction.FORWARD);
             frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
             backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
             backRightDrive.setDirection(DcMotor.Direction.FORWARD);
@@ -88,7 +104,7 @@ import com.qualcomm.robotcore.util.Range;
                 telemetry.update();
                 if (gamepad2.bWasPressed()) {
                     toggle = !toggle;
-                    forward(0.5, 200, 5);
+
                 } else {
                     frontLeftDrive.setPower(0);
                     frontRightDrive.setPower(0);
@@ -112,7 +128,34 @@ import com.qualcomm.robotcore.util.Range;
                 backRightDrive.setPower(backRightPower);
                 frontLeftDrive.setPower(frontLeftPower);
                 frontRightDrive.setPower(frontRightPower);
+                if (distanceMM < 250) {
 
+                    if (sense == true) {
+                        count += 1;
+                        sense = false;
+                    }
+                    if (sense == false);
+
+                } else {
+                    sense = true;
+
+                }
+                if (gamepad2.right_trigger_pressed) {
+                    toggle = !toggle;
+                }
+                if (toggle) {
+                    intake.setPower(0.8);
+                    shooter.setVelocity(0);
+                } else {
+                    intake.setPower(0);
+                    shooter.setVelocity(2796);
+                }
+                if (count == 4)
+                {
+                    telemetry.addData("Count4", "hello");
+                    sleep(10000);
+                    count = 0;
+                }
             }
         }
         public void forward(double speed,
