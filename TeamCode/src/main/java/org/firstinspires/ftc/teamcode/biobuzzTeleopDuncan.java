@@ -67,13 +67,13 @@ import com.qualcomm.robotcore.util.Range;
 //        backRightDrive.setPower(FORWARD_SPEED);
 //        backLeftDrive.setPower(FORWARD_SPEED);
             laserAnalog = hardwareMap.get(AnalogInput.class, "laserAnalogInput");
-            frontLeftDrive = hardwareMap.get(DcMotor.class, "FLD");
+            frontLeftDrive = hardwareMap.get(DcMotor.class, "fld");
             intake = hardwareMap.get(DcMotor.class, "intake");
-            frontRightDrive = hardwareMap.get(DcMotor.class, "FRD");
-            backLeftDrive = hardwareMap.get(DcMotor.class, "BLD");
-            backRightDrive = hardwareMap.get(DcMotor.class, "BRD");
+            frontRightDrive = hardwareMap.get(DcMotor.class, "frd");
+            backLeftDrive = hardwareMap.get(DcMotor.class, "bld");
+            backRightDrive = hardwareMap.get(DcMotor.class, "brd");
 
-            shooter = hardwareMap.get(DcMotorEx.class, "shooter");
+            shooter = hardwareMap.get(DcMotorEx.class, "pS");
             shooter.setMode(RUN_USING_ENCODER);
 
 //       todo intakeMotor = hardwareMap.get(DcMotor.class, "Intake");
@@ -104,7 +104,7 @@ import com.qualcomm.robotcore.util.Range;
                 telemetry.update();
                 if (gamepad2.bWasPressed()) {
                     toggle = !toggle;
-                    forward(0.5, 200, 5);
+
                 } else {
                     frontLeftDrive.setPower(0);
                     frontRightDrive.setPower(0);
@@ -140,19 +140,15 @@ import com.qualcomm.robotcore.util.Range;
                     sense = true;
 
                 }
-
-                if (gamepad1.right_trigger_pressed) {
-                    shooter.setVelocity(2796);
-                } else {
-                    shooter.setVelocity(0);
-                }
-                if (gamepad2.aWasPressed()) {
+                if (gamepad2.right_trigger_pressed) {
                     toggle = !toggle;
                 }
                 if (toggle) {
                     intake.setPower(0.8);
+                    shooter.setVelocity(0);
                 } else {
                     intake.setPower(0);
+                    shooter.setVelocity(2796);
                 }
                 if (count == 4)
                 {
