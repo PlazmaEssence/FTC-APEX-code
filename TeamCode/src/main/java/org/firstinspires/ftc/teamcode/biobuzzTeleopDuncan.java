@@ -12,7 +12,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
-@Disabled
+
 
     @TeleOp(name="TeleOpDuncanTrying", group="Robot")
 
@@ -22,12 +22,17 @@ import com.qualcomm.robotcore.util.Range;
 //    todo private boolean toggle2 = false;
 //    todo private CRServo servoLeft;
 //    todo private CRServo servoRight;
+        int count = 4;
+        boolean sense = true;
+
         private AnalogInput laserAnalog;
+
         private DcMotor frontLeftDrive = null;
         private DcMotor frontRightDrive = null;
         private boolean toggle = false;
         private DcMotor backLeftDrive = null;
         private DcMotor backRightDrive = null;
+        private DcMotor intake;
 
         private DcMotorEx shooter;
         // final double strafe;
@@ -49,6 +54,7 @@ import com.qualcomm.robotcore.util.Range;
         private static final double MAX_DISTANCE_MM = 1000.0;
         double target_distance;
 
+
 //    todo static final double INTAKE_SPEED = 1.0;
 //    todo static final double leftServoSpeed = 1.0;
 //    todo static final double rightServoSpeed = 1.0;
@@ -62,6 +68,7 @@ import com.qualcomm.robotcore.util.Range;
 //        backLeftDrive.setPower(FORWARD_SPEED);
             laserAnalog = hardwareMap.get(AnalogInput.class, "laserAnalogInput");
             frontLeftDrive = hardwareMap.get(DcMotor.class, "FLD");
+            intake = hardwareMap.get(DcMotor.class, "intake");
             frontRightDrive = hardwareMap.get(DcMotor.class, "FRD");
             backLeftDrive = hardwareMap.get(DcMotor.class, "BLD");
             backRightDrive = hardwareMap.get(DcMotor.class, "BRD");
@@ -74,6 +81,7 @@ import com.qualcomm.robotcore.util.Range;
 //        servoRight = hardwareMap.get(CRServo.class, "sR");
 
             frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+            intake.setDirection(DcMotor.Direction.FORWARD);
             frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
             backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
             backRightDrive.setDirection(DcMotor.Direction.FORWARD);
@@ -120,11 +128,37 @@ import com.qualcomm.robotcore.util.Range;
                 backRightDrive.setPower(backRightPower);
                 frontLeftDrive.setPower(frontLeftPower);
                 frontRightDrive.setPower(frontRightPower);
+                if (distanceMM < 250) {
+
+                    if (sense == true) {
+                        count += 1;
+                        sense = false;
+                    }
+                    if (sense == false);
+
+                } else {
+                    sense = true;
+
+                }
 
                 if (gamepad1.right_trigger_pressed) {
                     shooter.setVelocity(2796);
                 } else {
                     shooter.setVelocity(0);
+                }
+                if (gamepad2.aWasPressed()) {
+                    toggle = !toggle;
+                }
+                if (toggle) {
+                    intake.setPower(0.8);
+                } else {
+                    intake.setPower(0);
+                }
+                if (count == 4)
+                {
+                    telemetry.addData("Count4", "hello");
+                    sleep(10000);
+                    count = 0;
                 }
             }
         }
