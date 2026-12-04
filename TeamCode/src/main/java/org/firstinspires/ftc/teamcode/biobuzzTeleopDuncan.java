@@ -17,7 +17,7 @@ import com.qualcomm.robotcore.util.Range;
     @TeleOp(name="TeleOpDuncanTrying", group="Robot")
 
     public class biobuzzTeleopDuncan extends LinearOpMode {
-        //    todo private DcMotor intakeMotor;
+        //    todo private DcM otor intakeMotor;
         //    todo private boolean toggle = false;
 //    todo private boolean toggle2 = false;
 //    todo private CRServo servoLeft;
