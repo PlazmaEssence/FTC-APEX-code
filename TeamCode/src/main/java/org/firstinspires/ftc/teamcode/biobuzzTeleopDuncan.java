@@ -1,12 +1,14 @@
 package org.firstinspires.ftc.teamcode;
 
 import static com.qualcomm.robotcore.hardware.DcMotor.RunMode.RUN_TO_POSITION;
+import static com.qualcomm.robotcore.hardware.DcMotor.RunMode.RUN_USING_ENCODER;
 
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
@@ -26,6 +28,8 @@ import com.qualcomm.robotcore.util.Range;
         private boolean toggle = false;
         private DcMotor backLeftDrive = null;
         private DcMotor backRightDrive = null;
+
+        private DcMotorEx shooter;
         // final double strafe;
 
         // {
@@ -61,6 +65,10 @@ import com.qualcomm.robotcore.util.Range;
             frontRightDrive = hardwareMap.get(DcMotor.class, "FRD");
             backLeftDrive = hardwareMap.get(DcMotor.class, "BLD");
             backRightDrive = hardwareMap.get(DcMotor.class, "BRD");
+
+            shooter = hardwareMap.get(DcMotorEx.class, "shooter");
+            shooter.setMode(RUN_USING_ENCODER);
+
 //       todo intakeMotor = hardwareMap.get(DcMotor.class, "Intake");
 //        servoLeft = hardwareMap.get(CRServo.class, "sL");
 //        servoRight = hardwareMap.get(CRServo.class, "sR");
@@ -113,6 +121,11 @@ import com.qualcomm.robotcore.util.Range;
                 frontLeftDrive.setPower(frontLeftPower);
                 frontRightDrive.setPower(frontRightPower);
 
+                if (gamepad1.right_trigger_pressed) {
+                    shooter.setVelocity(2796);
+                } else {
+                    shooter.setVelocity(0);
+                }
             }
         }
         public void forward(double speed,
