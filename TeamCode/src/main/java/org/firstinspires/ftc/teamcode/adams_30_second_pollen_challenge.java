@@ -70,12 +70,6 @@ public class adams_30_second_pollen_challenge extends LinearOpMode{
             intakeMotor.setPower(INTAKE_SPEED);
             servoLeft.setPower(leftServoPower);
             servoRight.setPower(rightServoPower);
-        }
-
-
-
-
-
 
 
         void forward(){
