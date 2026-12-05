@@ -99,22 +99,17 @@ int velocity = (2500/60*28);
         bLD.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         bRD.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
 
-        fLD.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-        fRD.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-        bLD.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-        bRD.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-
 
 
         waitForStart();
 
 
 
-forward(1,75,1);
+backward(0.5,538*2,4);
 
-strafeRight(1,50,0.8);
+strafeleft(0.5,4,538*2);
 
-forward(1,10,0.5);
+forward(0.5,1000,4);
 
 
 
@@ -133,11 +128,7 @@ forward(1,10,0.5);
             bLD.setPower(Math.abs(speed));
             bRD.setPower(Math.abs(speed));
 
-            fLD.setMode(RUN_TO_POSITION);
-            fRD.setMode(RUN_TO_POSITION);
-            bLD.setMode(RUN_TO_POSITION);
-            bRD.setMode(RUN_TO_POSITION);
-            runtime.reset();
+
 
             int newTarget;
 
@@ -152,9 +143,16 @@ forward(1,10,0.5);
 
             newTarget = bRD.getCurrentPosition() - (int) (ticks);
             bRD.setTargetPosition(newTarget);
+
+            fLD.setMode(RUN_TO_POSITION);
+            fRD.setMode(RUN_TO_POSITION);
+            bLD.setMode(RUN_TO_POSITION);
+            bRD.setMode(RUN_TO_POSITION);
+            runtime.reset();
+
             while (opModeIsActive() &&
                     (runtime.seconds() < driveTime)) {
-                telemetry.addData("Runtime", runtime.milliseconds());
+                telemetry.addData("Runtime", runtime.seconds());
                 telemetry.update();
 
             }
@@ -174,11 +172,7 @@ forward(1,10,0.5);
             bLD.setPower(Math.abs(speed));
             bRD.setPower(Math.abs(speed));
 
-            fLD.setMode(RUN_TO_POSITION);
-            fRD.setMode(RUN_TO_POSITION);
-            bLD.setMode(RUN_TO_POSITION);
-            bRD.setMode(RUN_TO_POSITION);
-            runtime.reset();
+
 
             int newTarget;
 
@@ -193,6 +187,13 @@ forward(1,10,0.5);
 
             newTarget = bRD.getCurrentPosition() + (int) (ticks);
             bRD.setTargetPosition(newTarget);
+
+            fLD.setMode(RUN_TO_POSITION);
+            fRD.setMode(RUN_TO_POSITION);
+            bLD.setMode(RUN_TO_POSITION);
+            bRD.setMode(RUN_TO_POSITION);
+            runtime.reset();
+
             while (opModeIsActive() &&
                     (runtime.seconds() < driveTime)) {
                 telemetry.addData("Runtime", runtime.milliseconds());
@@ -231,11 +232,6 @@ forward(1,10,0.5);
             bLD.setPower(Math.abs(speed));
             bRD.setPower(Math.abs(speed));
 
-            fLD.setMode(RUN_TO_POSITION);
-            fRD.setMode(RUN_TO_POSITION);
-            bLD.setMode(RUN_TO_POSITION);
-            bRD.setMode(RUN_TO_POSITION);
-            runtime.reset();
 
             int newTarget;
 
@@ -251,6 +247,11 @@ forward(1,10,0.5);
             newTarget = bRD.getCurrentPosition() - (int) (ticks);
             bRD.setTargetPosition(newTarget);
 
+            fLD.setMode(RUN_TO_POSITION);
+            fRD.setMode(RUN_TO_POSITION);
+            bLD.setMode(RUN_TO_POSITION);
+            bRD.setMode(RUN_TO_POSITION);
+            runtime.reset();
 
             while (opModeIsActive() &&
                     (runtime.seconds() < driveTime)) {
@@ -274,11 +275,6 @@ forward(1,10,0.5);
             bLD.setPower(Math.abs(speed));
             bRD.setPower(-Math.abs(speed));
 
-            fLD.setMode(RUN_TO_POSITION);
-            fRD.setMode(RUN_TO_POSITION);
-            bLD.setMode(RUN_TO_POSITION);
-            bRD.setMode(RUN_TO_POSITION);
-            runtime.reset();
 
             int newTarget;
 
@@ -293,6 +289,13 @@ forward(1,10,0.5);
 
             newTarget = bRD.getCurrentPosition() + (int) (ticks);
             bRD.setTargetPosition(newTarget);
+
+            fLD.setMode(RUN_TO_POSITION);
+            fRD.setMode(RUN_TO_POSITION);
+            bLD.setMode(RUN_TO_POSITION);
+            bRD.setMode(RUN_TO_POSITION);
+            runtime.reset();
+
             while (opModeIsActive() &&
                     (runtime.seconds() < driveTime)) {
                 telemetry.addData("Runtime", runtime.milliseconds());
@@ -336,6 +339,55 @@ forward(1,10,0.5);
 
 
     //  pollenSorterServo.setPosition(1);
+
+    public void turn(double speed,
+                         double ticks,double ticks1, double driveTime) {
+
+        //DcMotor.RunMode runToPosition = RUN_TO_POSITION;
+        if (opModeIsActive()) {
+
+            fLD.setPower(Math.abs(speed));
+            fRD.setPower(Math.abs(speed));
+            bLD.setPower(Math.abs(speed));
+            bRD.setPower(Math.abs(speed));
+
+
+
+            int newTarget;
+
+            newTarget = fLD.getCurrentPosition() - (int) (ticks);
+            fLD.setTargetPosition(newTarget);
+
+            newTarget = fRD.getCurrentPosition() - (int) (ticks);
+            fRD.setTargetPosition(newTarget);
+
+            newTarget = bLD.getCurrentPosition() - (int) (ticks1);
+            bLD.setTargetPosition(newTarget);
+
+            newTarget = bRD.getCurrentPosition() - (int) (ticks1);
+            bRD.setTargetPosition(newTarget);
+
+            fLD.setMode(RUN_TO_POSITION);
+            fRD.setMode(RUN_TO_POSITION);
+            bLD.setMode(RUN_TO_POSITION);
+            bRD.setMode(RUN_TO_POSITION);
+            runtime.reset();
+
+            while (opModeIsActive() &&
+                    (runtime.seconds() < driveTime)) {
+                telemetry.addData("Runtime", runtime.seconds());
+                telemetry.update();
+
+            }
+            set_all_motors_zero();
+
+        }
+    }
+
+
+
+
+
 
 
     public void movment(double speed,
@@ -381,6 +433,8 @@ forward(1,10,0.5);
             bLD.setPower(0);
             bRD.setPower(0);
             sleep(250);
+
+
 
 
         }
