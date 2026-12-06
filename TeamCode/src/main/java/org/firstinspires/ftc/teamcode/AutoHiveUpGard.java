@@ -160,7 +160,8 @@ forward(0.5,2690,2);
       turnLeft(0.5,269,2);
         shootertest(quick_speed_maybe,1000000000,2);
         turnRight(0.5,269,2);
-       straferight(0.5,3228 ,2);
+       straferight(0.5,3766 ,9);
+
 forward(0.5,269,2);
 
 
