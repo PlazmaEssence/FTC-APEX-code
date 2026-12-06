@@ -153,8 +153,10 @@ intakeS1.setPosition(1);
       turnRight(0.5,838,2);
       strafeleft(0.5,165,2);
        intake.setPower(1);
-forward(0.5,2690,2);
+forward(0.3,2690,9);
+        sleep(1000);
         intake.setPower(0);
+
         back(0.5,538,2);
         straferight(0.5,125,2);
       turnLeft(0.5,269,2);
@@ -162,7 +164,7 @@ forward(0.5,2690,2);
         turnRight(0.5,269,2);
        straferight(0.5,3766 ,9);
 
-forward(0.5,269,2);
+forward(0.5,279,2);
 
 
 //        back(0.5,5918,2);
