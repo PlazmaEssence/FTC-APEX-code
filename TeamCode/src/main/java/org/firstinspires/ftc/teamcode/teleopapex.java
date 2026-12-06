@@ -111,15 +111,9 @@ private boolean toggle1 = false;
 
 
         while (opModeIsActive()) {
-            if(gamepad1.yWasPressed()){
-                toggle1 = !toggle1;
-            }
-            if(toggle1){
-                pollenG.setPosition(1);
-            }
-            else{
-                pollenG.setPosition(0);
-            }
+
+
+
 
 
 
@@ -139,6 +133,26 @@ private boolean toggle1 = false;
                 backRightDrive.setPower(0);
                 backLeftDrive.setPower(0);
             }
+
+
+            if(gamepad2.yWasPressed()){
+                toggle1 = !toggle1;
+            }
+            if(toggle1){
+                pollenG.setPosition(0);
+            }
+            else{
+                pollenG.setPosition(1);
+            }
+
+
+
+
+
+
+
+
+
             double backLeftPower;
             double backRightPower;
             double frontLeftPower;
@@ -156,7 +170,9 @@ private boolean toggle1 = false;
             backRightDrive.setPower(backRightPower);
             frontLeftDrive.setPower(frontLeftPower);
             frontRightDrive.setPower(frontRightPower);
-            if (distanceMM < 150) {
+
+
+            if (distanceMM < 75) {
 
                 if (sense == true) {
                     count += 1;
@@ -168,6 +184,9 @@ private boolean toggle1 = false;
                 sense = true;
 
             }
+
+
+
             if (gamepad2.right_trigger_pressed) {
                 toggle = !toggle;
             }
@@ -180,12 +199,44 @@ private boolean toggle1 = false;
             }
             if (count == 4)
             {
-                telemetry.addData("Count4", "hello");
-                sleep(10000);
+                telemetry.addData("Count4", "four pollen");
+               telemetry.update();
+               sleep(3000);
                 count = 0;
             }
+
+            if (count == 1){
+               telemetry.addData("Count1", "one pollen");
+               telemetry.update();
+             }
+
+
+
+
+            if (count == 2){
+                telemetry.addData("Count2", "two pollen");
+                telemetry.update();
+            }
+
+
+            if (count == 3){
+                telemetry.addData("Count3", "three pollen");
+                telemetry.update();
+            }
+
+
+
+
+
+
+
+
+
         }
+
+
     }
+
     public void forward(double speed,
                         double ticks,
                         double timeoutS) {
