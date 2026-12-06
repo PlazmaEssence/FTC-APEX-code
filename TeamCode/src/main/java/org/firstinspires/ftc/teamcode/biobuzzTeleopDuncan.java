@@ -182,7 +182,6 @@ import com.qualcomm.robotcore.util.Range;
                             double ticks,
                             double timeoutS) {
             int newTarget;
-            //DcMotor.RunMode runToPosition = RUN_TO_POSITION;
             if (opModeIsActive()) {
                 newTarget = frontLeftDrive.getCurrentPosition() - (int) (ticks);
                 frontLeftDrive.setTargetPosition(newTarget);
