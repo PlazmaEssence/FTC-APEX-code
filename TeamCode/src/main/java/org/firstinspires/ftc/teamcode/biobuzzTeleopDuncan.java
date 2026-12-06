@@ -94,11 +94,7 @@ import com.qualcomm.robotcore.util.Range;
             backRightDrive.setDirection(DcMotor.Direction.FORWARD);
 
 
-            // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
-            // When run, this OpMode should start both motors driving forward. So adjust these two lines based on your first test drive.
-            // Note: The settings here assume direct drive on left and right wheels.  Gear Reduction or 90 Deg drives may require direction flips
-            // Send telemetry message to signify robot waiting;
-            telemetry.addData("Status", "Ready to run");    //
+            telemetry.addData("Status", "Ready to run");
             telemetry.update();
 
 
