@@ -33,6 +33,8 @@ import com.qualcomm.robotcore.util.Range;
         private DcMotor frontRightDrive = null;
         private boolean toggle = false;
         private boolean toggle2 = false;
+        private boolean toggle3 = false;
+
         private DcMotor backLeftDrive = null;
         private DcMotor backRightDrive = null;
         private DcMotor intake;
@@ -72,7 +74,7 @@ import com.qualcomm.robotcore.util.Range;
             laserAnalog = hardwareMap.get(AnalogInput.class, "laserAnalogInput");
             frontLeftDrive = hardwareMap.get(DcMotor.class, "fld");
             flower = hardwareMap.get(Servo.class, "InS1");
-            shootgate = hardwareMap.get(Servo.class, "shooter");
+            shootgate = hardwareMap.get(Servo.class, "sorterN");
             intake = hardwareMap.get(DcMotor.class, "intake");
             frontRightDrive = hardwareMap.get(DcMotor.class, "frd");
             backLeftDrive = hardwareMap.get(DcMotor.class, "bld");
@@ -92,11 +94,7 @@ import com.qualcomm.robotcore.util.Range;
             backRightDrive.setDirection(DcMotor.Direction.FORWARD);
 
 
-            // To drive forward, most robots need the motor on one side to be reversed, because the axles point in opposite directions.
-            // When run, this OpMode should start both motors driving forward. So adjust these two lines based on your first test drive.
-            // Note: The settings here assume direct drive on left and right wheels.  Gear Reduction or 90 Deg drives may require direction flips
-            // Send telemetry message to signify robot waiting;
-            telemetry.addData("Status", "Ready to run");    //
+            telemetry.addData("Status", "Ready to run");
             telemetry.update();
 
 
@@ -104,8 +102,10 @@ import com.qualcomm.robotcore.util.Range;
             while (opModeIsActive()) {
                 double volts = laserAnalog.getVoltage();
                 double distanceMM = (volts / MAX_VOLTS) * MAX_DISTANCE_MM;
+                double distanceCM = (distanceMM) / 10;
                 telemetry.addData("Voltage (V)", "%.3f", volts);
                 telemetry.addData("Distance (mm)", "%.1f", distanceMM);
+                telemetry.addData("count", count);
                 telemetry.update();
                 double backLeftPower;
                 double backRightPower;
@@ -124,7 +124,10 @@ import com.qualcomm.robotcore.util.Range;
                 backRightDrive.setPower(backRightPower);
                 frontLeftDrive.setPower(frontLeftPower);
                 frontRightDrive.setPower(frontRightPower);
-                if (distanceMM < 250) {
+                if (distanceCM < 8)
+                    telemetry.addData("count", count);
+                if (distanceCM < 8)
+                {
 
                     if (sense == true) {
                         count += 1;
@@ -141,28 +144,33 @@ import com.qualcomm.robotcore.util.Range;
                 if (toggle2){
                     flower.setPosition(0.8);
                 } else {
-                    flower.setPosition(0.5);
+                    flower.setPosition(0);
+                }
+                if (gamepad2.rightBumperWasPressed()) {
+                    toggle3 = !toggle3;}
+                    if (toggle3) {
+                    intake.setPower(1);
+                } else {
+                    intake.setPower(0);
                 }
                 if (gamepad2.left_trigger > 0) {
                 shootgate.setPosition(0.3);
                 } else {
                     shootgate.setPosition(0);
                 }
-                if (gamepad2.right_trigger_pressed) {
+                if (gamepad2.rightTriggerWasPressed()) {
                     toggle = !toggle;
                 }
                 if (toggle) {
-                    intake.setPower(0.8);
-                    shooter.setVelocity(0);
+                    count = 0;
+                    shooter.setVelocity(1398);
                 } else {
-                    intake.setPower(0);
-                    shooter.setVelocity(2796);
+                    shooter.setVelocity(0);
                 }
                 if (count == 4)
                 {
+                    shooter.setPower(1);
                     telemetry.addData("Count4", "hello");
-                    sleep(10000);
-                    count = 0;
                 }
             }
         }
@@ -170,7 +178,6 @@ import com.qualcomm.robotcore.util.Range;
                             double ticks,
                             double timeoutS) {
             int newTarget;
-            //DcMotor.RunMode runToPosition = RUN_TO_POSITION;
             if (opModeIsActive()) {
                 newTarget = frontLeftDrive.getCurrentPosition() - (int) (ticks);
                 frontLeftDrive.setTargetPosition(newTarget);
