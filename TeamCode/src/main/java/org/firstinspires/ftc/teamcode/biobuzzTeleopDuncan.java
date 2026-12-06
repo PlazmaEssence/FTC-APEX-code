@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
 
@@ -26,10 +27,12 @@ import com.qualcomm.robotcore.util.Range;
         boolean sense = true;
 
         private AnalogInput laserAnalog;
-
+        private Servo flower;
+        private Servo shootgate;
         private DcMotor frontLeftDrive = null;
         private DcMotor frontRightDrive = null;
         private boolean toggle = false;
+        private boolean toggle2 = false;
         private DcMotor backLeftDrive = null;
         private DcMotor backRightDrive = null;
         private DcMotor intake;
@@ -68,6 +71,8 @@ import com.qualcomm.robotcore.util.Range;
 //        backLeftDrive.setPower(FORWARD_SPEED);
             laserAnalog = hardwareMap.get(AnalogInput.class, "laserAnalogInput");
             frontLeftDrive = hardwareMap.get(DcMotor.class, "fld");
+            flower = hardwareMap.get(Servo.class, "InS1");
+            shootgate = hardwareMap.get(Servo.class, "shooter");
             intake = hardwareMap.get(DcMotor.class, "intake");
             frontRightDrive = hardwareMap.get(DcMotor.class, "frd");
             backLeftDrive = hardwareMap.get(DcMotor.class, "bld");
@@ -102,15 +107,6 @@ import com.qualcomm.robotcore.util.Range;
                 telemetry.addData("Voltage (V)", "%.3f", volts);
                 telemetry.addData("Distance (mm)", "%.1f", distanceMM);
                 telemetry.update();
-                if (gamepad2.bWasPressed()) {
-                    toggle = !toggle;
-
-                } else {
-                    frontLeftDrive.setPower(0);
-                    frontRightDrive.setPower(0);
-                    backRightDrive.setPower(0);
-                    backLeftDrive.setPower(0);
-                }
                 double backLeftPower;
                 double backRightPower;
                 double frontLeftPower;
@@ -119,10 +115,10 @@ import com.qualcomm.robotcore.util.Range;
                 double drive = -gamepad1.left_stick_y;
                 double strafe = gamepad1.left_stick_x;
                 double rotate = -gamepad1.right_stick_x;
-                frontLeftPower = Range.clip(drive + strafe - rotate, -0.9, 0.9);
-                frontRightPower = Range.clip(drive - strafe + rotate, -0.9, 0.9);
-                backLeftPower = Range.clip(drive - strafe - rotate, -0.9, 0.9);
-                backRightPower = Range.clip(drive + strafe + rotate, -0.9, 0.9);
+                frontLeftPower = Range.clip(drive + strafe - rotate, -1, 1);
+                frontRightPower = Range.clip(drive - strafe + rotate, -1, 1);
+                backLeftPower = Range.clip(drive - strafe - rotate, -1, 1);
+                backRightPower = Range.clip(drive + strafe + rotate, -1, 1);
 
                 backLeftDrive.setPower(backLeftPower);
                 backRightDrive.setPower(backRightPower);
@@ -139,6 +135,18 @@ import com.qualcomm.robotcore.util.Range;
                 } else {
                     sense = true;
 
+                }
+                if (gamepad2.bWasPressed()){
+                    toggle2 = !toggle2;}
+                if (toggle2){
+                    flower.setPosition(0.8);
+                } else {
+                    flower.setPosition(0.5);
+                }
+                if (gamepad2.left_trigger > 0) {
+                shootgate.setPosition(0.3);
+                } else {
+                    shootgate.setPosition(0);
                 }
                 if (gamepad2.right_trigger_pressed) {
                     toggle = !toggle;
@@ -199,10 +207,11 @@ import com.qualcomm.robotcore.util.Range;
                 backRightDrive.setPower(0);
                 sleep(250);
 
-                }
-                frontLeftDrive.setPower(0);
-                frontRightDrive.setPower(0);
-                backLeftDrive.setPower(0);
-                backRightDrive.setPower(0);
-                sleep(250);
-            }}
+            }
+            frontLeftDrive.setPower(0);
+            frontRightDrive.setPower(0);
+            backLeftDrive.setPower(0);
+            backRightDrive.setPower(0);
+            sleep(250);
+        }
+            }
