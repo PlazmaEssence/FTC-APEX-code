@@ -89,11 +89,9 @@ public class AutoHiveUp extends LinearOpMode {
         fRD = hardwareMap.get(DcMotorEx.class, "frd");
         bLD = hardwareMap.get(DcMotorEx.class, "bld");
         bRD = hardwareMap.get(DcMotorEx.class, "brd");
-
         pollenShooter = hardwareMap.get(DcMotorEx.class, "pS");
         nectarShooter = hardwareMap.get(DcMotorEx.class, "nS");
-        pollenSorterServo = hardwareMap.get(Servo.class, "sorterP");
-        nectarSorterServo = hardwareMap.get(Servo.class, "sorterN");
+
 
 
         fLD.setDirection(DcMotor.Direction.REVERSE);
@@ -106,24 +104,32 @@ public class AutoHiveUp extends LinearOpMode {
 
 
         waitForStart();
-
+intakeS1.setPosition(0);
 
         double volts = laserAnalog.getVoltage();
+        // Convert voltage to distance in millimeters (linear mapping)
         double distanceMM = (volts / MAX_VOLTS) * MAX_DISTANCE_MM;
-        if (distanceMM < 150)
+        if (distanceMM < 93)
             telemetry.addData("count", "");
-        if (distanceMM < 150) {
 
+
+        if (distanceMM < 93) {
             if (sense == true) {
                 count += 1;
                 sense = false;
-                //   servo.setPosition(1);
+
             }
             if (sense == false) ;
 
         } else {
             sense = true;
 
+        }
+
+        if (count == 4) {
+          pollenShooter.setPower(1);
+        } else {
+        pollenShooter.setPower(0);
         }
         telemetry.addData("Voltage (V)", "%.3f", volts);
         telemetry.addData("Distance (mm)", "%.1f", distanceMM);
@@ -142,15 +148,31 @@ public class AutoHiveUp extends LinearOpMode {
         //  forward(0.2, 179,3);
 
 
-        shootertest(velocity, 1000000000, 7);
+      shootertest(velocity, 10000, 2);
 
-back(0.2,538,10);
-turnRight(119,0.2,10);
-strafeleft(0.2,1,10);
-forward(0.2,538,10);
-        straferight(30,0.2,10);
-turnLeft(60,0.2,10);
-shootertest(quick_speed_maybe, 100000000, 7);
+        straferight(0.5,1797,2);
+
+
+
+        back(0.5,5895,2);
+        sleep(1000);
+        straferight(0.5,538,2);
+     sleep(3000);
+        strafeleft(0.5,538,3);
+        sleep(100);
+forward(0.5,538,4);
+        sleep(100);
+        turnLeft(0.5,538,3);
+
+        intakevoid();
+
+//back(0.2,538,10);
+//turnRight(119,0.2,10);
+//strafeleft(0.2,1,10);
+//forward(0.2,538,10);
+//        straferight(30,0.2,10);
+//turnLeft(60,0.2,10);
+//shootertest(quick_speed_maybe, 100000000, 7);
 
 
       //  shootertest(velocity, 1000000000, 30);
@@ -279,46 +301,9 @@ shootertest(quick_speed_maybe, 100000000, 7);
         bLD.setPower(0);
     }
 
-    public void straferight(double ticks,
-                            double speed,
+    public void straferight(double speed,
+                            double ticks,
                             double timeoutS) {
-        int newTarget;
-
-        newTarget = fLD.getCurrentPosition() - (int) (ticks);
-        fLD.setTargetPosition(newTarget);
-        newTarget = fRD.getCurrentPosition() + (int) (ticks);
-        fRD.setTargetPosition(newTarget);
-        newTarget = bLD.getCurrentPosition() + (int) (ticks);
-        bLD.setTargetPosition(newTarget);
-        newTarget = bRD.getCurrentPosition() - (int) (ticks);
-        bRD.setTargetPosition(newTarget);
-
-        fLD.setMode(RUN_TO_POSITION);
-        fRD.setMode(RUN_TO_POSITION);
-        bLD.setMode(RUN_TO_POSITION);
-        bRD.setMode(RUN_TO_POSITION);
-        runtime.reset();
-
-        fLD.setPower(Math.abs(speed));
-        fRD.setPower(Math.abs(speed));
-        bLD.setPower(Math.abs(speed));
-        bRD.setPower(Math.abs(speed));
-
-        while (opModeIsActive() &&
-                (runtime.seconds() < timeoutS) &&
-                (fLD.isBusy())) {
-            telemetry.addData("Running to", " %7d", newTarget);
-            telemetry.addData("Currently at ", fLD.getCurrentPosition());
-            telemetry.update();
-        }
-        set_all_motors_zero();
-
-
-    }
-
-
-    public void strafeleft(double speed, double ticks,
-                           double timeoutS) {
         int newTarget;
 
         newTarget = fLD.getCurrentPosition() + (int) (ticks);
@@ -346,6 +331,9 @@ shootertest(quick_speed_maybe, 100000000, 7);
                 (fLD.isBusy())) {
             telemetry.addData("Running to", " %7d", newTarget);
             telemetry.addData("Currently at ", fLD.getCurrentPosition());
+            telemetry.addData("Currently at ", fRD.getCurrentPosition());
+            telemetry.addData("Currently at ", bLD.getCurrentPosition());
+            telemetry.addData("Currently at ", bRD.getCurrentPosition());
             telemetry.update();
         }
         set_all_motors_zero();
@@ -354,8 +342,48 @@ shootertest(quick_speed_maybe, 100000000, 7);
     }
 
 
-    public void turnLeft(double ticks,
-                         double speed,
+    public void strafeleft(double speed, double ticks,
+                           double timeoutS) {
+        int newTarget;
+
+        newTarget = fLD.getCurrentPosition() - (int) (ticks);
+        fLD.setTargetPosition(newTarget);
+        newTarget = fRD.getCurrentPosition() + (int) (ticks);
+        fRD.setTargetPosition(newTarget);
+        newTarget = bLD.getCurrentPosition() + (int) (ticks);
+        bLD.setTargetPosition(newTarget);
+        newTarget = bRD.getCurrentPosition() - (int) (ticks);
+        bRD.setTargetPosition(newTarget);
+
+        fLD.setMode(RUN_TO_POSITION);
+        fRD.setMode(RUN_TO_POSITION);
+        bLD.setMode(RUN_TO_POSITION);
+        bRD.setMode(RUN_TO_POSITION);
+        runtime.reset();
+
+        fLD.setPower(Math.abs(speed));
+        fRD.setPower(Math.abs(speed));
+        bLD.setPower(Math.abs(speed));
+        bRD.setPower(Math.abs(speed));
+
+        while (opModeIsActive() &&
+                (runtime.seconds() < timeoutS) &&
+                (fLD.isBusy())) {
+            telemetry.addData("Running to", " %7d", newTarget);
+            telemetry.addData("Currently at ", fLD.getCurrentPosition());
+            telemetry.addData("Currently at ", fRD.getCurrentPosition());
+            telemetry.addData("Currently at ", bLD.getCurrentPosition());
+            telemetry.addData("Currently at ", bRD.getCurrentPosition());
+            telemetry.update();
+        }
+        set_all_motors_zero();
+
+
+    }
+
+
+    public void turnLeft(double speed,
+                         double ticks,
                          double timeoutS) {
         int newTarget;
 
@@ -384,6 +412,9 @@ shootertest(quick_speed_maybe, 100000000, 7);
                 (fLD.isBusy())) {
             telemetry.addData("Running to", " %7d", newTarget);
             telemetry.addData("Currently at ", fLD.getCurrentPosition());
+            telemetry.addData("Currently at ", fRD.getCurrentPosition());
+            telemetry.addData("Currently at ", bLD.getCurrentPosition());
+            telemetry.addData("Currently at ", bRD.getCurrentPosition());
             telemetry.update();
         }
         set_all_motors_zero();
@@ -403,13 +434,13 @@ shootertest(quick_speed_maybe, 100000000, 7);
         //todo idk if works yet.
 
         intake.setPower(1);
-        sleep(2000);
+        sleep(9000);
         intake.setPower(0);
 
 
     }
-    public void turnRight(double ticks,
-        double speed,
+    public void turnRight(double speed,
+                          double ticks,
         double timeoutS){
         int newTarget;
 
@@ -438,6 +469,9 @@ shootertest(quick_speed_maybe, 100000000, 7);
                 (fLD.isBusy())) {
             telemetry.addData("Running to", " %7d", newTarget);
             telemetry.addData("Currently at ", fLD.getCurrentPosition());
+            telemetry.addData("Currently at ", fRD.getCurrentPosition());
+            telemetry.addData("Currently at ", bLD.getCurrentPosition());
+            telemetry.addData("Currently at ", bRD.getCurrentPosition());
             telemetry.update();
         }
         set_all_motors_zero();
@@ -474,6 +508,9 @@ shootertest(quick_speed_maybe, 100000000, 7);
                 (fLD.isBusy())) {
             telemetry.addData("Running to", " %7d", newTarget);
             telemetry.addData("Currently at ", fLD.getCurrentPosition());
+            telemetry.addData("Currently at ", fRD.getCurrentPosition());
+            telemetry.addData("Currently at ", bLD.getCurrentPosition());
+            telemetry.addData("Currently at ", bRD.getCurrentPosition());
             telemetry.update();
         }
         set_all_motors_zero();
