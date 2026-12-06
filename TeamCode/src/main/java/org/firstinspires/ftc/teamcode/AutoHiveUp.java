@@ -25,7 +25,7 @@ public class AutoHiveUp extends LinearOpMode {
     boolean toggle;
     // todo maybe 3500/60 * 28
 
-    double velocity = 2500 / 60 * 28;
+    double velocity = 2400 / 60 * 28;
 
     double quick_speed_maybe = 3500 / 60 * 28;
 
@@ -104,7 +104,7 @@ public class AutoHiveUp extends LinearOpMode {
 
 
         waitForStart();
-intakeS1.setPosition(0);
+intakeS1.setPosition(1);
 
         double volts = laserAnalog.getVoltage();
         // Convert voltage to distance in millimeters (linear mapping)
@@ -148,13 +148,13 @@ intakeS1.setPosition(0);
         //  forward(0.2, 179,3);
 
 
-      shootertest(velocity, 10000, 2);
+      shootertest(velocity, 1000, 2);
 
-        straferight(0.5,1797,2);
+       straferight(0.5,1797,2);
 
 
 
-        back(0.5,5895,2);
+        back(0.5,6456,2);
         sleep(1000);
         straferight(0.5,538,2);
      sleep(3000);
@@ -166,8 +166,8 @@ forward(0.5,538,4);
 
         intakevoid();
 
-//back(0.2,538,10);
-//turnRight(119,0.2,10);
+back(0.2,538,10);
+turnRight(119,0.2,10);
 //strafeleft(0.2,1,10);
 //forward(0.2,538,10);
 //        straferight(30,0.2,10);
