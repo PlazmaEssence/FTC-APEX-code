@@ -151,10 +151,15 @@ intakeS1.setPosition(0);
       shootertest(velocity, 10000, 2);
 
         straferight(0.5,1797,2);
+//todo go settings then color scheme then  console  colors
 
 
-
-        back(0.5,5895,2);
+        //todo  back(0.5,8070,2);
+        //  back(0.5,8070,2);
+        //  back(0.5,7532,2);
+       //   back(0.5,6998,2);
+        //  back(0.5,6452.4,2);
+        back(0.5,5918,2);
         sleep(1000);
         straferight(0.5,538,2);
      sleep(3000);
@@ -265,32 +270,7 @@ forward(0.5,538,4);
     //}
 
 
-    public void shooter() {
-        pollenShooter.setPower(1);
-        sleep(2000);
-        pollenSorterServo.setPosition(0.2);
-        sleep(3000);
-        //sleep(500);
-        //pollenSorterServo.setPosition(0.8);
-        //sleep(1000);
-        // pollenSorterServo.setPosition(0.2);
-        //  sleep(500);
-        //  pollenSorterServo.setPosition(0.8);
-        //     sleep(1000);
-        // pollenSorterServo.setPosition(0.2);
-        //  sleep(500);
-        //  pollenSorterServo.setPosition(0.8);
-        //     sleep(1000);
-        // pollenSorterServo.setPosition(0.2);
-        //  sleep(500);
-        //  pollenSorterServo.setPosition(0.8);
-        //     sleep(1000);
-        // pollenSorterServo.setPosition(0.2);
-        pollenShooter.setPower(0);
-        pollenSorterServo.setPosition(0.8);
 
-
-    }
 
 
     public void set_all_motors_zero() {
