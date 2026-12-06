@@ -23,8 +23,11 @@ public class AutoHiveUp extends LinearOpMode {
 
     boolean sense = true;
     boolean toggle;
-// todo maybe 3500/60 * 28
-  double velocity = 2500/60 * 28 ;
+    // todo maybe 3500/60 * 28
+
+    double velocity = 2400 / 60 * 28;
+
+    double quick_speed_maybe = 3500 / 60 * 28;
 
     private AnalogInput laserAnalog;
     private Servo intakeS1 = null;
@@ -44,6 +47,8 @@ public class AutoHiveUp extends LinearOpMode {
 
 
     private DcMotorEx intake = null;
+
+
 
 
     private Servo pollenSorterServo = null;
@@ -84,10 +89,9 @@ public class AutoHiveUp extends LinearOpMode {
         fRD = hardwareMap.get(DcMotorEx.class, "frd");
         bLD = hardwareMap.get(DcMotorEx.class, "bld");
         bRD = hardwareMap.get(DcMotorEx.class, "brd");
-        pollenShooter = hardwareMap.get(DcMotorEx.class, "test");
+        pollenShooter = hardwareMap.get(DcMotorEx.class, "pS");
         nectarShooter = hardwareMap.get(DcMotorEx.class, "nS");
-        pollenSorterServo = hardwareMap.get(Servo.class, "sorterP");
-        nectarSorterServo = hardwareMap.get(Servo.class, "sorterN");
+
 
 
         fLD.setDirection(DcMotor.Direction.REVERSE);
@@ -98,35 +102,39 @@ public class AutoHiveUp extends LinearOpMode {
         pollenShooter.setDirection(DcMotor.Direction.REVERSE);
         nectarShooter.setDirection(DcMotor.Direction.FORWARD);
 
-        
 
         waitForStart();
+intakeS1.setPosition(1);
+
+        double volts = laserAnalog.getVoltage();
+        // Convert voltage to distance in millimeters (linear mapping)
+        double distanceMM = (volts / MAX_VOLTS) * MAX_DISTANCE_MM;
+        if (distanceMM < 93)
+            telemetry.addData("count", "");
 
 
-//        double volts = laserAnalog.getVoltage();
-//        double distanceMM = (volts / MAX_VOLTS) * MAX_DISTANCE_MM;
-//        if (distanceMM < 150)
-//            telemetry.addData("count", "");
-//        if (distanceMM < 150) {
-//
-//            if (sense == true) {
-//                count += 1;
-//                sense = false;
-//                //   servo.setPosition(1);
-//            }
-//            if (sense == false) ;
-//
-//        } else {
-//            sense = true;
-//
-//        }
-//        telemetry.addData("Voltage (V)", "%.3f", volts);
-//        telemetry.addData("Distance (mm)", "%.1f", distanceMM);
-//        telemetry.addData("Count", count);
-//        telemetry.update();
+        if (distanceMM < 93) {
+            if (sense == true) {
+                count += 1;
+                sense = false;
 
+            }
+            if (sense == false) ;
 
+        } else {
+            sense = true;
 
+        }
+
+        if (count == 4) {
+          pollenShooter.setPower(1);
+        } else {
+        pollenShooter.setPower(0);
+        }
+        telemetry.addData("Voltage (V)", "%.3f", volts);
+        telemetry.addData("Distance (mm)", "%.1f", distanceMM);
+        telemetry.addData("Count", count);
+        telemetry.update();
 
 
         //Auto_flower();
@@ -137,8 +145,41 @@ public class AutoHiveUp extends LinearOpMode {
 //        back(0.5, 538,3);
 //        strafeleft(0.5, 0.8);
 //        straferight(0.2, 0.4);
-      //  forward(0.2, 179,3);
-        shootertest(velocity,1000000000,30);
+        //  forward(0.2, 179,3);
+
+
+      shootertest(velocity, 1000, 2);
+
+       straferight(0.5,1797,2);
+
+
+
+        back(0.5,6456,2);
+        sleep(1000);
+        straferight(0.5,538,2);
+     sleep(3000);
+        strafeleft(0.5,538,3);
+        sleep(100);
+forward(0.5,538,4);
+        sleep(100);
+        turnLeft(0.5,538,3);
+
+        intakevoid();
+
+back(0.2,538,10);
+turnRight(119,0.2,10);
+//strafeleft(0.2,1,10);
+//forward(0.2,538,10);
+//        straferight(30,0.2,10);
+//turnLeft(60,0.2,10);
+//shootertest(quick_speed_maybe, 100000000, 7);
+
+
+      //  shootertest(velocity, 1000000000, 30);
+
+
+
+
 
     }
 
@@ -260,16 +301,16 @@ public class AutoHiveUp extends LinearOpMode {
         bLD.setPower(0);
     }
 
-    public void straferight(double ticks,
-        double speed,
-        double timeoutS){
+    public void straferight(double speed,
+                            double ticks,
+                            double timeoutS) {
         int newTarget;
 
         newTarget = fLD.getCurrentPosition() + (int) (ticks);
         fLD.setTargetPosition(newTarget);
-        newTarget = fRD.getCurrentPosition() + (int) (ticks);
+        newTarget = fRD.getCurrentPosition() - (int) (ticks);
         fRD.setTargetPosition(newTarget);
-        newTarget = bLD.getCurrentPosition() + (int) (ticks);
+        newTarget = bLD.getCurrentPosition() - (int) (ticks);
         bLD.setTargetPosition(newTarget);
         newTarget = bRD.getCurrentPosition() + (int) (ticks);
         bRD.setTargetPosition(newTarget);
@@ -290,6 +331,9 @@ public class AutoHiveUp extends LinearOpMode {
                 (fLD.isBusy())) {
             telemetry.addData("Running to", " %7d", newTarget);
             telemetry.addData("Currently at ", fLD.getCurrentPosition());
+            telemetry.addData("Currently at ", fRD.getCurrentPosition());
+            telemetry.addData("Currently at ", bLD.getCurrentPosition());
+            telemetry.addData("Currently at ", bRD.getCurrentPosition());
             telemetry.update();
         }
         set_all_motors_zero();
@@ -298,17 +342,17 @@ public class AutoHiveUp extends LinearOpMode {
     }
 
 
-    public void strafeleft(double speed,double ticks,
-    double timeoutS){
+    public void strafeleft(double speed, double ticks,
+                           double timeoutS) {
         int newTarget;
 
-        newTarget = fLD.getCurrentPosition() + (int) (ticks);
+        newTarget = fLD.getCurrentPosition() - (int) (ticks);
         fLD.setTargetPosition(newTarget);
         newTarget = fRD.getCurrentPosition() + (int) (ticks);
         fRD.setTargetPosition(newTarget);
         newTarget = bLD.getCurrentPosition() + (int) (ticks);
         bLD.setTargetPosition(newTarget);
-        newTarget = bRD.getCurrentPosition() + (int) (ticks);
+        newTarget = bRD.getCurrentPosition() - (int) (ticks);
         bRD.setTargetPosition(newTarget);
 
         fLD.setMode(RUN_TO_POSITION);
@@ -327,6 +371,9 @@ public class AutoHiveUp extends LinearOpMode {
                 (fLD.isBusy())) {
             telemetry.addData("Running to", " %7d", newTarget);
             telemetry.addData("Currently at ", fLD.getCurrentPosition());
+            telemetry.addData("Currently at ", fRD.getCurrentPosition());
+            telemetry.addData("Currently at ", bLD.getCurrentPosition());
+            telemetry.addData("Currently at ", bRD.getCurrentPosition());
             telemetry.update();
         }
         set_all_motors_zero();
@@ -335,16 +382,16 @@ public class AutoHiveUp extends LinearOpMode {
     }
 
 
-    public void turnLeft(double ticks,
-        double speed,
-        double timeoutS){
+    public void turnLeft(double speed,
+                         double ticks,
+                         double timeoutS) {
         int newTarget;
 
-        newTarget = fLD.getCurrentPosition() + (int) (ticks);
+        newTarget = fLD.getCurrentPosition() - (int) (ticks);
         fLD.setTargetPosition(newTarget);
         newTarget = fRD.getCurrentPosition() + (int) (ticks);
         fRD.setTargetPosition(newTarget);
-        newTarget = bLD.getCurrentPosition() + (int) (ticks);
+        newTarget = bLD.getCurrentPosition() - (int) (ticks);
         bLD.setTargetPosition(newTarget);
         newTarget = bRD.getCurrentPosition() + (int) (ticks);
         bRD.setTargetPosition(newTarget);
@@ -365,6 +412,9 @@ public class AutoHiveUp extends LinearOpMode {
                 (fLD.isBusy())) {
             telemetry.addData("Running to", " %7d", newTarget);
             telemetry.addData("Currently at ", fLD.getCurrentPosition());
+            telemetry.addData("Currently at ", fRD.getCurrentPosition());
+            telemetry.addData("Currently at ", bLD.getCurrentPosition());
+            telemetry.addData("Currently at ", bRD.getCurrentPosition());
             telemetry.update();
         }
         set_all_motors_zero();
@@ -374,62 +424,31 @@ public class AutoHiveUp extends LinearOpMode {
 
 
 //        public void Auto() {
-//                //todo idk if works
-//
-//             shooter();
-//        forward(0.4, 0.6);
-//        strafeleft(0.5, 1.4);
-//        forward(0.5, 2.7);
-//        strafeleft(0.5, 0.8);
-//        straferight(0.2, 0.4);
-//
-//
-//    }
-
+//}
 
 
 //        public void Auto_flower () {
-//            //todo idk if works
-//            shooter();
-//            forward(0.4, 0.6);
-//            strafeleft(0.5, 1.4);
-//            sleep(2000);
-//            turnLeft(0.3, 0.4);
-//            sleep(2000);
-//            //todo idk if intakeS1.setPosition(0.2); is the right one it might be intakeS1.setPosition(0.8); btw i am writing this and peting my dog
-//            intakeS1.setPosition(0.2);
-//            //  intakeS1.setPosition(0.8);
-//            sleep(2000);
-//            forward(0.5,0.3);
-//            sleep(2000);
-//            intakevoid();
-//            forward(0.5,538,3);
-//            sleep(2000);
-//            turnRight(0.3,0.4);
-//            sleep(2000);
-//            forward(0.5, 538,3);
-//            strafeleft(0.5, 0.8);
-//            straferight(0.2, 0.4);
+
      //   }
     public void intakevoid() {
         //todo idk if works yet.
 
         intake.setPower(1);
-        sleep(2000);
+        sleep(9000);
         intake.setPower(0);
 
 
     }
-    public void turnRight(double ticks,
-        double speed,
+    public void turnRight(double speed,
+                          double ticks,
         double timeoutS){
         int newTarget;
 
         newTarget = fLD.getCurrentPosition() + (int) (ticks);
         fLD.setTargetPosition(newTarget);
-        newTarget = fRD.getCurrentPosition() + (int) (ticks);
+        newTarget = fRD.getCurrentPosition() - (int) (ticks);
         fRD.setTargetPosition(newTarget);
-        newTarget = bLD.getCurrentPosition() + (int) (ticks);
+        newTarget = bLD.getCurrentPosition() - (int) (ticks);
         bLD.setTargetPosition(newTarget);
         newTarget = bRD.getCurrentPosition() + (int) (ticks);
         bRD.setTargetPosition(newTarget);
@@ -450,6 +469,9 @@ public class AutoHiveUp extends LinearOpMode {
                 (fLD.isBusy())) {
             telemetry.addData("Running to", " %7d", newTarget);
             telemetry.addData("Currently at ", fLD.getCurrentPosition());
+            telemetry.addData("Currently at ", fRD.getCurrentPosition());
+            telemetry.addData("Currently at ", bLD.getCurrentPosition());
+            telemetry.addData("Currently at ", bRD.getCurrentPosition());
             telemetry.update();
         }
         set_all_motors_zero();
@@ -461,13 +483,13 @@ public class AutoHiveUp extends LinearOpMode {
                               double timeoutS){
         int newTarget;
 
-        newTarget = fLD.getCurrentPosition() + (int) (ticks);
+        newTarget = fLD.getCurrentPosition() - (int) (ticks);
         fLD.setTargetPosition(newTarget);
-        newTarget = fRD.getCurrentPosition() + (int) (ticks);
+        newTarget = fRD.getCurrentPosition() - (int) (ticks);
         fRD.setTargetPosition(newTarget);
-        newTarget = bLD.getCurrentPosition() + (int) (ticks);
+        newTarget = bLD.getCurrentPosition() - (int) (ticks);
         bLD.setTargetPosition(newTarget);
-        newTarget = bRD.getCurrentPosition() + (int) (ticks);
+        newTarget = bRD.getCurrentPosition() - (int) (ticks);
         bRD.setTargetPosition(newTarget);
 
         fLD.setMode(RUN_TO_POSITION);
@@ -486,6 +508,9 @@ public class AutoHiveUp extends LinearOpMode {
                 (fLD.isBusy())) {
             telemetry.addData("Running to", " %7d", newTarget);
             telemetry.addData("Currently at ", fLD.getCurrentPosition());
+            telemetry.addData("Currently at ", fRD.getCurrentPosition());
+            telemetry.addData("Currently at ", bLD.getCurrentPosition());
+            telemetry.addData("Currently at ", bRD.getCurrentPosition());
             telemetry.update();
         }
         set_all_motors_zero();
@@ -529,11 +554,11 @@ public class AutoHiveUp extends LinearOpMode {
 
         newTarget = fLD.getCurrentPosition() + (int) (ticks);
         fLD.setTargetPosition(newTarget);
-        newTarget = fRD.getCurrentPosition() - (int) (ticks);
+        newTarget = fRD.getCurrentPosition() + (int) (ticks);
         fRD.setTargetPosition(newTarget);
         newTarget = bLD.getCurrentPosition() + (int) (ticks);
         bLD.setTargetPosition(newTarget);
-        newTarget = bRD.getCurrentPosition() - (int) (ticks);
+        newTarget = bRD.getCurrentPosition() + (int) (ticks);
         bRD.setTargetPosition(newTarget);
 
         fLD.setMode(RUN_TO_POSITION);
@@ -588,8 +613,8 @@ public class AutoHiveUp extends LinearOpMode {
 
 
     }
-}
 
+}
 
 
 
