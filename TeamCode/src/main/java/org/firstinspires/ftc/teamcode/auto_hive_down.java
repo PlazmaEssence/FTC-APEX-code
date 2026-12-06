@@ -105,12 +105,15 @@ int velocity = (2500/60*28);
 
 
 
-backward(0.5,538*2,4);
+backward(0.5,538*1.5,4);
 
-strafeleft(0.5,4,538*2);
-
-forward(0.5,1000,4);
-
+strafeleft(0.5,4,538*1.5);
+intakeS1.setPosition(0);
+intake(0.5,738,4,1);
+backward(0.5,738,4);
+intakeS1.setPosition(1);
+strafeRight(0.5,538*2,4);
+forward(0.5,538*3,4);
 
 
 
@@ -440,6 +443,50 @@ forward(0.5,1000,4);
         }
 
     }
+
+    public void intake(double speed,
+                        double ticks, double driveTime, double power) {
+
+        //DcMotor.RunMode runToPosition = RUN_TO_POSITION;
+        if (opModeIsActive()) {
+
+            fLD.setPower(Math.abs(speed));
+            fRD.setPower(Math.abs(speed));
+            bLD.setPower(Math.abs(speed));
+            bRD.setPower(Math.abs(speed));
+            intake.setPower(power);
+
+
+            int newTarget;
+
+            newTarget = fLD.getCurrentPosition() + (int) (ticks);
+            fLD.setTargetPosition(newTarget);
+
+            newTarget = fRD.getCurrentPosition() + (int) (ticks);
+            fRD.setTargetPosition(newTarget);
+
+            newTarget = bLD.getCurrentPosition() + (int) (ticks);
+            bLD.setTargetPosition(newTarget);
+
+            newTarget = bRD.getCurrentPosition() + (int) (ticks);
+            bRD.setTargetPosition(newTarget);
+
+            fLD.setMode(RUN_TO_POSITION);
+            fRD.setMode(RUN_TO_POSITION);
+            bLD.setMode(RUN_TO_POSITION);
+            bRD.setMode(RUN_TO_POSITION);
+            runtime.reset();
+
+            while (opModeIsActive() &&
+                    (runtime.seconds() < driveTime)) {
+                telemetry.addData("Runtime", runtime.milliseconds());
+                telemetry.update();
+            }
+            set_all_motors_zero();
+intake.setPower(0);
+        }
+    }
+
 
 
 
