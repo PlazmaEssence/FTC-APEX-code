@@ -134,6 +134,7 @@ sleep(2000);
 
         nectarSorterServo.setPosition(0);
         test.setVelocity(0);
+        turn(0.8,-80,-80,2);
         strafeleft(0.8,5,520*4);
     }
 
