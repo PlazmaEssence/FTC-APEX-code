@@ -24,9 +24,9 @@ public class AutoHiveUpGard extends LinearOpMode {
     boolean toggle;
     // todo maybe 3500/60 * 28
 
-    double velocity = 2400 / 60 * 28;
+    double velocity = 2500 / 60 * 28;
 
-    double quick_speed_maybe = 3500 / 60 * 28;
+    double quick_speed_maybe = 3000 / 60 * 28;
 
     private AnalogInput laserAnalog;
     private Servo intakeS1 = null;
@@ -50,8 +50,8 @@ public class AutoHiveUpGard extends LinearOpMode {
 
 
 
-    private Servo pollenSorterServo = null;
-    private Servo nectarSorterServo = null;
+    private Servo pollenServo = null;
+
     double bLP;
     double bRP;
     double fLP;
@@ -69,7 +69,7 @@ public class AutoHiveUpGard extends LinearOpMode {
 
     // boolean toggle = false;
     private DcMotorEx pollenShooter = null;
-    private DcMotorEx nectarShooter = null;
+
 
 
     static final double FORWARD_SPEED = 0.5;
@@ -89,8 +89,9 @@ public class AutoHiveUpGard extends LinearOpMode {
         bLD = hardwareMap.get(DcMotorEx.class, "bld");
         bRD = hardwareMap.get(DcMotorEx.class, "brd");
         pollenShooter = hardwareMap.get(DcMotorEx.class, "pS");
-        nectarShooter = hardwareMap.get(DcMotorEx.class, "nS");
-        pollenSorterServo = hardwareMap.get(Servo.class,"sorterN");
+
+        pollenServo = hardwareMap.get(Servo.class,"sorterP");
+
 
 
 
@@ -100,7 +101,7 @@ public class AutoHiveUpGard extends LinearOpMode {
         bRD.setDirection(DcMotor.Direction.FORWARD);
         intake.setDirection(DcMotor.Direction.FORWARD);
         pollenShooter.setDirection(DcMotor.Direction.REVERSE);
-        nectarShooter.setDirection(DcMotor.Direction.FORWARD);
+
 
 
         waitForStart();
@@ -127,9 +128,9 @@ intakeS1.setPosition(1);
         }
 
         if (count == 4) {
-          pollenShooter.setPower(1);
+
         } else {
-        pollenShooter.setPower(0);
+
         }
         telemetry.addData("Voltage (V)", "%.3f", volts);
         telemetry.addData("Distance (mm)", "%.1f", distanceMM);
@@ -148,23 +149,24 @@ intakeS1.setPosition(1);
         //  forward(0.2, 179,3);
 
 
-      shootertest(velocity, 1000, 2);
-      back(0.5,125,2);
-      turnRight(0.5,838,2);
-      strafeleft(0.5,165,2);
+      shootertest(velocity, 100000000, 6);
+
+      back(0.5,125,4);
+      turnRight(0.5,838,4);
+      strafeleft(0.5,1675,4);
        intake.setPower(1);
 forward(0.3,2690,9);
         sleep(1000);
         intake.setPower(0);
 
-        back(0.5,538,2);
-        straferight(0.5,125,2);
-      turnLeft(0.5,269,2);
-        shootertest(quick_speed_maybe,1000000000,2);
-        turnRight(0.5,269,2);
-       straferight(0.5,3766 ,9);
+            back(0.5,538,4);
+            straferight(0.5,125,4);
+          turnLeft(0.5,289,4);
+            shootertest(quick_speed_maybe,1000000000,4);
+            turnRight(0.5,309,4);
+             straferight(0.5,3766 ,9);
 
-forward(0.5,279,2);
+forward(0.5,279,4);
 
 
 //        back(0.5,5918,2);
@@ -278,32 +280,32 @@ forward(0.5,279,2);
     //}
 
 
-    public void shooter() {
-        pollenShooter.setPower(1);
-        sleep(2000);
-        pollenSorterServo.setPosition(0.2);
-        sleep(3000);
-        //sleep(500);
-        //pollenSorterServo.setPosition(0.8);
-        //sleep(1000);
-        // pollenSorterServo.setPosition(0.2);
-        //  sleep(500);
-        //  pollenSorterServo.setPosition(0.8);
-        //     sleep(1000);
-        // pollenSorterServo.setPosition(0.2);
-        //  sleep(500);
-        //  pollenSorterServo.setPosition(0.8);
-        //     sleep(1000);
-        // pollenSorterServo.setPosition(0.2);
-        //  sleep(500);
-        //  pollenSorterServo.setPosition(0.8);
-        //     sleep(1000);
-        // pollenSorterServo.setPosition(0.2);
-        pollenShooter.setPower(0);
-        pollenSorterServo.setPosition(0.8);
-
-
-    }
+//    public void shooter() {
+//        pollenShooter.setPower(1);
+//        sleep(2000);
+//        pollenSorterServo.setPosition(0.2);
+//        sleep(3000);
+//        //sleep(500);
+//        //pollenSorterServo.setPosition(0.8);
+//        //sleep(1000);
+//        // pollenSorterServo.setPosition(0.2);
+//        //  sleep(500);
+//        //  pollenSorterServo.setPosition(0.8);
+//        //     sleep(1000);
+//        // pollenSorterServo.setPosition(0.2);
+//        //  sleep(500);
+//        //  pollenSorterServo.setPosition(0.8);
+//        //     sleep(1000);
+//        // pollenSorterServo.setPosition(0.2);
+//        //  sleep(500);
+//        //  pollenSorterServo.setPosition(0.8);
+//        //     sleep(1000);
+//        // pollenSorterServo.setPosition(0.2);
+//        pollenShooter.setPower(0);
+//        pollenSorterServo.setPosition(0.8);
+//
+//
+//    }
 
 
     public void set_all_motors_zero() {
@@ -612,7 +614,9 @@ forward(0.5,279,2);
         runtime.reset();
 
         pollenShooter.setVelocity(Math.abs(Velocity));
-
+        intake.setPower(0.8);
+sleep(3000);
+pollenServo.setPosition(1);
 
         while (opModeIsActive() &&
                 (runtime.seconds() < timeoutS) &&
@@ -622,7 +626,8 @@ forward(0.5,279,2);
             telemetry.update();
         }
         set_all_motors_zero();
-
+intake.setPower(0);
+pollenServo.setPosition(0);
 
 
     }
