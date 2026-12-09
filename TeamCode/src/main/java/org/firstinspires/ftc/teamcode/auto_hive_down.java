@@ -26,7 +26,7 @@ public class auto_hive_down extends LinearOpMode {
     private Servo intakeS1 = null;
     int count = 0;
 
-int velocity = (2400/60*28);
+int velocity = (-2300/60*28);
 // Sensor scale: 3.3V corresponds to 1000 mm
     private static final double MAX_VOLTS = 3.3;
     private static final double MAX_DISTANCE_MM = 1000.0;
@@ -43,7 +43,6 @@ int velocity = (2400/60*28);
 
 
     private Servo pollenSorterServo = null;
-    private Servo nectarSorterServo = null;
     double bLP;
     double bRP;
     double fLP;
@@ -61,7 +60,7 @@ int velocity = (2400/60*28);
 
     // boolean toggle = false;
     private DcMotor pollenShooter = null;
-    private DcMotor nectarShooter = null;
+
 
 
     static final double FORWARD_SPEED = 0.5;
@@ -80,11 +79,8 @@ int velocity = (2400/60*28);
         fRD = hardwareMap.get(DcMotor.class, "frd");
         bLD = hardwareMap.get(DcMotor.class, "bld");
         bRD = hardwareMap.get(DcMotor.class, "brd");
-        pollenShooter = hardwareMap.get(DcMotor.class, "pS");
-        nectarShooter = hardwareMap.get(DcMotor.class, "nS");
         pollenSorterServo = hardwareMap.get(Servo.class, "sorterP");
-        nectarSorterServo = hardwareMap.get(Servo.class, "sorterN");
-
+        pollenShooter = hardwareMap.get(DcMotorEx.class,"pS");
 
         fLD.setDirection(DcMotor.Direction.REVERSE);
         fRD.setDirection(DcMotor.Direction.FORWARD);
@@ -92,8 +88,6 @@ int velocity = (2400/60*28);
         bRD.setDirection(DcMotor.Direction.FORWARD);
         intake.setDirection(DcMotor.Direction.FORWARD);
         pollenShooter.setDirection(DcMotor.Direction.REVERSE);
-        nectarShooter.setDirection(DcMotor.Direction.FORWARD);
-
         fLD.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         fRD.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         bLD.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
@@ -104,12 +98,14 @@ int velocity = (2400/60*28);
         waitForStart();
 
 
-test.setVelocity(velocity);
+sleep(5000);
+        test.setVelocity(velocity);
  sleep(2000);
-        nectarSorterServo.setPosition(1);
-        sleep(1000);
+       intake.setPower(0.6);
+        pollenSorterServo.setPosition(1);
+        sleep(2000);
  test.setVelocity(0);
-        nectarSorterServo.setPosition(0);
+        pollenSorterServo.setPosition(0);
  backward(0.8,538,4);
 
 strafeleft(0.8,4,538);
@@ -120,22 +116,31 @@ intakeS1.setPosition(0);
 
       intake.setPower(1);
         sleep(2000);
-intake.setPower(0);
-        backward(0.8,338,4);
+        backward(0.8,358,2);
+       forward(0.8,358,2);
+        sleep(2000);
+       backward(0.8,338,4);
 intakeS1.setPosition(1);
 sleep(1000);
-forward(0.8,290,4);
+forward(0.8,400,4);
 turn(0.8,160,160,4);
-test.setVelocity(velocity);
-sleep(2000);
 
-        nectarSorterServo.setPosition(1);
+        turn(0.8,-90,-90,2);
+
+
+        strafeleft(0.8,5,500);
+        test.setVelocity(velocity);
+        sleep(2000);
+
+        pollenSorterServo.setPosition(1);
         sleep(1000);
 
-        nectarSorterServo.setPosition(0);
-        test.setVelocity(0);
-        turn(0.8,-90,-90,2);
-        strafeleft(0.8,5,520*4);
+        pollenSorterServo.setPosition(0);
+         strafeleft(0.8,2,500*3);
+
+        strafeRight(1,1,150);
+
+
     }
 
     public void backward(double speed,
@@ -505,8 +510,6 @@ sleep(2000);
 intake.setPower(0);
         }
     }
-
-
 
 
 }
