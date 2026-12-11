@@ -110,28 +110,29 @@ intakeS1.setPosition(1);
         double volts = laserAnalog.getVoltage();
         // Convert voltage to distance in millimeters (linear mapping)
         double distanceMM = (volts / MAX_VOLTS) * MAX_DISTANCE_MM;
-        if (distanceMM < 93)
-            telemetry.addData("count", "");
+        if (distanceMM < 80)
+            telemetry.addData("count", count);
+        if (distanceMM < 80)
+        {
 
-
-        if (distanceMM < 93) {
             if (sense == true) {
                 count += 1;
                 sense = false;
-
             }
-            if (sense == false) ;
+            if (sense == false);
 
         } else {
             sense = true;
 
-        }
 
-        if (count == 4) {
-
-        } else {
 
         }
+        if (count == 4)
+        {
+          intake.setPower(0);
+            telemetry.addData("Count4", "hello");
+        }
+        intake.setPower(1);
         telemetry.addData("Voltage (V)", "%.3f", volts);
         telemetry.addData("Distance (mm)", "%.1f", distanceMM);
         telemetry.addData("Count", count);
@@ -148,7 +149,7 @@ intakeS1.setPosition(1);
 //        straferight(0.2, 0.4);
         //  forward(0.2, 179,3);
 
-
+//todo dont go as far when trying to shoot for the garden try to stay closer to the wall the strafe then turn then shoot.
       shootertest(velocity, 100000000, 6);
 
       back(0.5,125,4);
@@ -162,6 +163,10 @@ strafeleft(0.5,289,4);
 //forward(0.5,280,4);
         sleep(1000);
         intake.setPower(0);
+
+//  todo      back(0.5,269,4);
+//        straferight(0.5,90,4);
+//         turnLeft(0.5,439,4);
 
             back(0.5,558,4);
             straferight(0.5,125,4);
@@ -611,6 +616,7 @@ back(0.5,90,4);
     public void shootertest(double Velocity,
                             double ticks,
                             double timeoutS){
+        count=0;
         int newTarget;
 
         newTarget = pollenShooter.getCurrentPosition() - (int) (ticks);
