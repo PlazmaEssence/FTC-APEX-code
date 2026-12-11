@@ -26,7 +26,9 @@ public class auto_hive_down extends LinearOpMode {
     private Servo intakeS1 = null;
     int count = 0;
 
-int velocity = (-2300/60*28);
+int velocity = (-2325/60*28);
+int velocity1 = (-2375/60*28);
+
 // Sensor scale: 3.3V corresponds to 1000 mm
     private static final double MAX_VOLTS = 3.3;
     private static final double MAX_DISTANCE_MM = 1000.0;
@@ -104,41 +106,34 @@ sleep(5000);
        intake.setPower(0.6);
         pollenSorterServo.setPosition(1);
         sleep(2000);
- test.setVelocity(0);
         pollenSorterServo.setPosition(0);
- backward(0.8,538,4);
+        backward(0.8,858,4);
 
 strafeleft(0.8,4,538);
 intakeS1.setPosition(0);
        sleep(1000);
-
-        intake(0.2,338,4,1);
-
+        intake(0.2,638,4,1);
       intake.setPower(1);
         sleep(2000);
         backward(0.8,358,2);
-       forward(0.8,358,2);
+       forward(0.8,758,2);
         sleep(2000);
        backward(0.8,338,4);
 intakeS1.setPosition(1);
 sleep(1000);
 forward(0.8,400,4);
 turn(0.8,160,160,4);
-
         turn(0.8,-90,-90,2);
-
-
         strafeleft(0.8,5,500);
-        test.setVelocity(velocity);
-        sleep(2000);
-
+        intake.setPower(1);
         pollenSorterServo.setPosition(1);
-        sleep(1000);
-
+        sleep(2000);
+        intake.setPower(0);
         pollenSorterServo.setPosition(0);
+        test.setVelocity(velocity);
          strafeleft(0.8,2,500*3);
 
-        strafeRight(1,1,150);
+        strafeRight(1,1,200);
 
 
     }
