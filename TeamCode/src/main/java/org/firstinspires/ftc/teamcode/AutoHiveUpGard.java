@@ -626,7 +626,7 @@ back(0.5,90,4);
         runtime.reset();
 
         pollenShooter.setVelocity(Math.abs(Velocity));
-        intake.setPower(0.6);
+        intake.setPower(0.5);
 sleep(3000);
 pollenServo.setPosition(1);
 
