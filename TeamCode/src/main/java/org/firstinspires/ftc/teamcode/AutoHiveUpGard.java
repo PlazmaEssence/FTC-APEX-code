@@ -24,9 +24,9 @@ public class AutoHiveUpGard extends LinearOpMode {
     boolean toggle;
     // todo maybe 3500/60 * 28
 
-    double velocity = 2500 / 60 * 28;
+    double velocity = 2600 / 60 * 28;
 
-    double quick_speed_maybe = 3000 / 60 * 28;
+    double quick_speed_maybe = 2700 / 60 * 28;
 
     private AnalogInput laserAnalog;
     private Servo intakeS1 = null;
@@ -153,20 +153,26 @@ intakeS1.setPosition(1);
 
       back(0.5,125,4);
       turnRight(0.5,838,4);
-      strafeleft(0.5,1675,4);
+      strafeleft(0.5,1575,4);
        intake.setPower(1);
 forward(0.3,2690,9);
+straferight(0.5,269,4);
+strafeleft(0.5,289,4);
+//back(0.5,269,4);
+//forward(0.5,280,4);
         sleep(1000);
         intake.setPower(0);
 
-            back(0.5,538,4);
+            back(0.5,558,4);
             straferight(0.5,125,4);
-          turnLeft(0.5,289,4);
+          turnLeft(0.5,439,4);
             shootertest(quick_speed_maybe,1000000000,4);
-            turnRight(0.5,309,4);
+            turnRight(0.5,359,4);
              straferight(0.5,3766 ,9);
 
 forward(0.5,279,4);
+back(0.5,90,4);
+
 /// TODO: 2026-12-08  
 
 //        back(0.5,5918,2);
@@ -614,7 +620,7 @@ forward(0.5,279,4);
         runtime.reset();
 
         pollenShooter.setVelocity(Math.abs(Velocity));
-        intake.setPower(0.8);
+        intake.setPower(0.6);
 sleep(3000);
 pollenServo.setPosition(1);
 
