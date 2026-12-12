@@ -7,6 +7,8 @@ import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
+
+@Disabled
 @Autonomous(name="red_1", group="Robot")
 public class encoderAutoRed1 extends LinearOpMode {
     boolean sense = true;
