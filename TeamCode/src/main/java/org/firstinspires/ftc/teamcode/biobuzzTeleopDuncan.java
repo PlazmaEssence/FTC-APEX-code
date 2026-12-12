@@ -30,7 +30,8 @@ import com.qualcomm.robotcore.util.Range;
         private boolean toggle2 = false;
         private boolean toggle3 = false;
         private boolean toggle4 = false;
-        private  boolean toggle6 = false;
+        private boolean toggle6 = false;
+        private boolean toggle80 = false;
 
         private DcMotor backLeftDrive;
         private DcMotor backRightDrive;
@@ -39,9 +40,8 @@ import com.qualcomm.robotcore.util.Range;
         private DcMotorEx shooter;
 
 
-
         {
-        
+
         }
 
 
@@ -52,8 +52,7 @@ import com.qualcomm.robotcore.util.Range;
         private static final double MAX_DISTANCE_MM = 1000.0;
 
 
-
-            @Override
+        @Override
         public void runOpMode() {
             laserAnalog = hardwareMap.get(AnalogInput.class, "laserAnalogInput");
             frontLeftDrive = hardwareMap.get(DcMotor.class, "fld");
@@ -91,7 +90,7 @@ import com.qualcomm.robotcore.util.Range;
                 double rotate = -gamepad1.right_stick_x;
                 ftLeftPower = Range.clip(drive + strafe - rotate, -0.9, 0.9);
                 ftRightPower = Range.clip(drive - strafe + rotate, -0.9, 0.9);
-               bkLeftPower = Range.clip(drive - strafe - rotate, -0.9, 0.9);
+                bkLeftPower = Range.clip(drive - strafe - rotate, -0.9, 0.9);
                 bkRightPower = Range.clip(drive + strafe + rotate, -0.9, 0.9);
 
                 if (gamepad1.aWasPressed()) {
@@ -111,54 +110,58 @@ import com.qualcomm.robotcore.util.Range;
                 frontRightDrive.setPower(ftRightPower);
                 if (distanceCM < 8)
                     telemetry.addData("count", count);
-                if (distanceCM < 8)
-                {
+                if (distanceCM < 8) {
 
                     if (sense == true) {
                         count += 1;
                         sense = false;
                     }
-                    if (sense == false);
+                    if (sense == false) ;
 
                 } else {
                     sense = true;
 
                 }
-                if (gamepad2.bWasPressed()){
-                    toggle2 = !toggle2;}
-                if (toggle2){
+                if (gamepad2.bWasPressed()) {
+                    toggle2 = !toggle2;
+                }
+                if (toggle2) {
                     flower.setPosition(0.2);
                 } else {
                     flower.setPosition(1);
                 }
                 if (gamepad2.rightBumperWasPressed()) {
-                    toggle3 = !toggle3;}
-                    if (toggle3) {
+                    toggle3 = !toggle3;
+                }
+                if (toggle3) {
                     intakepower = -1;
                 } else {
-                        intakepower = 1;
+                    intakepower = 1;
 
-                }if (gamepad2.leftBumperWasPressed()){
-                        toggle4 = !toggle4;}
-                    if (toggle4){
-                        intakepower = 0;
-                    }
+                }
+                if (gamepad2.leftBumperWasPressed()) {
+                    toggle4 = !toggle4;
+                }
+                if (toggle4) {
+                    intakepower = 0;
+                }
                 if (gamepad2.left_trigger > 0) {
-                shootgate.setPosition(1);
+                    shootgate.setPosition(1);
+                    intake.setPower(0.5);
                 } else {
                     shootgate.setPosition(0);
+                    intake.setPower(0);
                 }
                 if (gamepad2.rightTriggerWasPressed()) {
                     toggle = !toggle;
                 }
                 if (toggle) {
                     count = 0;
-                    shooter.setVelocity(2500/60*28);
+                    shooter.setVelocity(2600 / 60 * 28);
                 } else {
                     shooter.setVelocity(0);
                 }
-                if (count == 4)
-                {
+                if (count == 4) {
                     shooter.setPower(1);
                     telemetry.addData("Count4", "hello");
                 }
@@ -167,5 +170,10 @@ import com.qualcomm.robotcore.util.Range;
 
             }
 
-        }
-    }
+
+
+
+                }
+            }
+
+
