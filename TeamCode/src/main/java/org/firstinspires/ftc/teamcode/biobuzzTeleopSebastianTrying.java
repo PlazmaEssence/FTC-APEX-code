@@ -162,7 +162,6 @@ import com.qualcomm.robotcore.util.Range;
                 {
                     telemetry.addData("Count4", "four pollen");
                     telemetry.update();
-                    sleep(3000);
                     count = 0;
                 }
 
