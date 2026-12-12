@@ -171,7 +171,8 @@ strafeleft(0.5,289,4);
             back(0.5,558,4);
             straferight(0.5,125,4);
           turnLeft(0.5,439,4);
-            shootertest(quick_speed_maybe,1000000000,4);
+           // shooterside(quick_speed_maybe,1000000000,4);
+        shootertest(quick_speed_maybe,1000000000,4);
             turnRight(0.5,359,4);
              straferight(0.5,3766 ,9);
 
@@ -640,6 +641,37 @@ pollenServo.setPosition(1);
         set_all_motors_zero();
 intake.setPower(0);
 pollenServo.setPosition(0);
+
+
+    }
+
+    public void shooterside(double Velocity,
+                            double ticks,
+                            double timeoutS){
+        count=0;
+        int newTarget;
+
+        newTarget = pollenShooter.getCurrentPosition() - (int) (ticks);
+        pollenShooter.setTargetPosition(newTarget);
+
+        pollenShooter.setMode(RUN_TO_POSITION);
+        runtime.reset();
+
+        pollenShooter.setVelocity(Math.abs(Velocity));
+        intake.setPower(0.7);
+        sleep(3000);
+        pollenServo.setPosition(1);
+
+        while (opModeIsActive() &&
+                (runtime.seconds() < timeoutS) &&
+                (pollenShooter.isBusy())) {
+            telemetry.addData("Running to Velocity", " %5d", newTarget);
+            telemetry.addData("Currently Velocity at", pollenShooter.getVelocity()*60/28);
+            telemetry.update();
+        }
+        set_all_motors_zero();
+        intake.setPower(0);
+        pollenServo.setPosition(0);
 
 
     }
