@@ -45,7 +45,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Velocity;
 
 
 @TeleOp(name="Basic: teleop", group="Linear OpMode")
-//@Disabled
+@Disabled
 public class BasicOpMode_teleop extends LinearOpMode {
 
     // Declare OpMode members.
