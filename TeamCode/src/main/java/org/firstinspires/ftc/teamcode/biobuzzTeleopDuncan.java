@@ -145,7 +145,6 @@ import com.qualcomm.robotcore.util.Range;
                     }
                 if (gamepad2.left_trigger > 0) {
                 shootgate.setPosition(1);
-                intakepower = 0.5;
                 } else {
                     shootgate.setPosition(0);
                 }
