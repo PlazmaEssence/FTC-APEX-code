@@ -103,13 +103,13 @@ int velocity1 = (-2375/60*28);
 sleep(5000);
         test.setVelocity(velocity);
  sleep(2000);
-       intake.setPower(0.6);
+       intake.setPower(0.4);
         pollenSorterServo.setPosition(1);
         sleep(2000);
         pollenSorterServo.setPosition(0);
         backward(0.8,858,4);
 
-strafeleft(0.8,4,538);
+strafeleft(0.8,4,738);
 intakeS1.setPosition(0);
        sleep(1000);
         intake(0.2,638,4,1);
@@ -125,15 +125,15 @@ forward(0.8,400,4);
 turn(0.8,160,160,4);
         turn(0.8,-90,-90,2);
         strafeleft(0.8,5,500);
-        intake.setPower(1);
+        intake.setPower(0.4);
         pollenSorterServo.setPosition(1);
         sleep(2000);
         intake.setPower(0);
         pollenSorterServo.setPosition(0);
         test.setVelocity(velocity);
-         strafeleft(0.8,2,500*3);
-
-        strafeRight(1,1,200);
+         strafeleft(0.8,2,450*3);
+turn(0.8,160,160,2);
+        strafeRight(1,1,300);
 
 
     }
