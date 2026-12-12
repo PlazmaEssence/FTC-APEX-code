@@ -131,9 +131,9 @@ turn(0.8,160,160,4);
         intake.setPower(0);
         pollenSorterServo.setPosition(0);
         test.setVelocity(velocity);
-         strafeleft(0.8,2,500*3);
-
-        strafeRight(1,1,200);
+         strafeleft(0.8,2,450*3);
+turn(0.8,160,160,2);
+        strafeRight(1,1,300);
 
 
     }
