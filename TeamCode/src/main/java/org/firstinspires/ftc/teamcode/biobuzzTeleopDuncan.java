@@ -145,6 +145,7 @@ import com.qualcomm.robotcore.util.Range;
                     }
                 if (gamepad2.left_trigger > 0) {
                 shootgate.setPosition(1);
+                intakepower = 0.5;
                 } else {
                     shootgate.setPosition(0);
                 }
@@ -152,20 +153,38 @@ import com.qualcomm.robotcore.util.Range;
                     toggle = !toggle;
                 }
                 if (toggle) {
-                    count = 0;
-                    shooter.setVelocity(2500/60*28);
+                    shooter.setVelocity(2600/60*28);
                 } else {
                     shooter.setVelocity(0);
                 }
+            }
                 if (count == 4)
                 {
-                    shooter.setPower(1);
-                    telemetry.addData("Count4", "hello");
+                    telemetry.addData("Count4", "four pollen");
+                    telemetry.update();
+                    sleep(3000);
+                    count = 0;
+                }
+
+                if (count == 1){
+                    telemetry.addData("Count1", "one pollen");
+                    telemetry.update();
+                }
+
+
+
+
+                if (count == 2){
+                    telemetry.addData("Count2", "two pollen");
+                    telemetry.update();
+                }
+
+
+                if (count == 3){
+                    telemetry.addData("Count3", "three pollen");
+                    telemetry.update();
                 }
                 intake.setPower(intakepower);
-
-
             }
 
         }
-    }
