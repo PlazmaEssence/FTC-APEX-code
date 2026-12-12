@@ -121,6 +121,7 @@ import com.qualcomm.robotcore.util.Range;
                 } else {
                     sense = true;
 
+
                 }
                 if (gamepad2.bWasPressed()) {
                     toggle2 = !toggle2;
