@@ -48,7 +48,7 @@ public class AutoHiveUpGard extends LinearOpMode {
     private DcMotorEx intake = null;
 
 
-
+double intakepower = 1;
 
     private Servo pollenServo = null;
 
@@ -108,34 +108,79 @@ public class AutoHiveUpGard extends LinearOpMode {
 intakeS1.setPosition(1);
 
         double volts = laserAnalog.getVoltage();
-        // Convert voltage to distance in millimeters (linear mapping)
         double distanceMM = (volts / MAX_VOLTS) * MAX_DISTANCE_MM;
-        if (distanceMM < 80)
+        double distanceCM = (distanceMM) / 10;
+        if (distanceCM < 8)
             telemetry.addData("count", count);
-        if (distanceMM < 80)
-        {
+        if (distanceCM < 8) {
 
             if (sense == true) {
                 count += 1;
                 sense = false;
             }
-            if (sense == false);
+            if (sense == false) ;
 
         } else {
             sense = true;
 
 
+        }
+        if (count == 4) {
+            telemetry.addData("Count4", "four pollen");
+            telemetry.update();
+            count = 0;
+       //  intake.setPower(0);
+//            back(0.5,558,4);
+//            straferight(0.5,125,4);
+//            turnLeft(0.5,439,4);
+//            // shooterside(quick_speed_maybe,1000000000,4);
+//            shootertest(quick_speed_maybe,1000000000,4);
+//            turnRight(0.5,359,4);
+//            straferight(0.5,3766 ,9);
+//
+//            forward(0.5,279,4);
+//            back(0.5,90,4);
 
         }
-        if (count == 4)
-        {
-          intake.setPower(0);
-            telemetry.addData("Count4", "hello");
+
+        if (count == 1) {
+            telemetry.addData("Count1", "one pollen");
+            telemetry.update();
+
         }
-        intake.setPower(1);
+
+
+        if (count == 2) {
+            telemetry.addData("Count2", "two pollen");
+            telemetry.update();
+//            intake.setPower(intakepower);
+//            straferight(0.5,269,4);
+//            strafeleft(0.5,289,4);
+//            intake.setPower(0);
+
+
+        }
+
+
+        if (count == 3) {
+            telemetry.addData("Count3", "three pollen");
+            telemetry.update();
+//            intake.setPower(intakepower);
+//            back(0.5,269,4);
+//            forward(0.5,280,4);
+//            sleep(1000);
+//            intake.setPower(0);
+
+        }
+
+
+
+
+
+        telemetry.addData("intakepower", intakepower);
         telemetry.addData("Voltage (V)", "%.3f", volts);
-        telemetry.addData("Distance (mm)", "%.1f", distanceMM);
-        telemetry.addData("Count", count);
+        telemetry.addData("Distance (mm)", "%.1f", distanceCM);
+        telemetry.addData("count", count);
         telemetry.update();
 
 
@@ -161,14 +206,14 @@ straferight(0.5,269,4);
 strafeleft(0.5,289,4);
 //back(0.5,269,4);
 //forward(0.5,280,4);
-        sleep(1000);
-        intake.setPower(0);
+
 
 //  todo      back(0.5,269,4);
 //        straferight(0.5,90,4);
 //         turnLeft(0.5,439,4);
 //todo push test
-            back(0.5,558,4);
+
+         back(0.5,558,4);
             straferight(0.5,125,4);
           turnLeft(0.5,439,4);
            // shooterside(quick_speed_maybe,1000000000,4);
