@@ -24,9 +24,9 @@ public class AutoHiveUpGard extends LinearOpMode {
     boolean toggle;
     // todo maybe 3500/60 * 28
 
-    double velocity = 2500 / 60 * 28;
+    double velocity = 2600 / 60 * 28;
 
-    double quick_speed_maybe = 3000 / 60 * 28;
+    double quick_speed_maybe = 2700 / 60 * 28;
 
     private AnalogInput laserAnalog;
     private Servo intakeS1 = null;
@@ -48,7 +48,6 @@ public class AutoHiveUpGard extends LinearOpMode {
     private DcMotorEx intake = null;
 
 
-    double intakepower = 1;
 
 
     private Servo pollenServo = null;
@@ -72,6 +71,7 @@ public class AutoHiveUpGard extends LinearOpMode {
     private DcMotorEx pollenShooter = null;
 
 
+
     static final double FORWARD_SPEED = 0.5;
     static final double TURN_SPEED = 0.4;
 
@@ -90,7 +90,9 @@ public class AutoHiveUpGard extends LinearOpMode {
         bRD = hardwareMap.get(DcMotorEx.class, "brd");
         pollenShooter = hardwareMap.get(DcMotorEx.class, "pS");
 
-        pollenServo = hardwareMap.get(Servo.class, "sorterP");
+        pollenServo = hardwareMap.get(Servo.class,"sorterP");
+
+
 
 
         fLD.setDirection(DcMotor.Direction.REVERSE);
@@ -100,36 +102,40 @@ public class AutoHiveUpGard extends LinearOpMode {
         intake.setDirection(DcMotor.Direction.FORWARD);
         pollenShooter.setDirection(DcMotor.Direction.REVERSE);
 
-        HardwareMapConfig HardwareMapConfig = new HardwareMapConfig();
+
 
         waitForStart();
-        intakeS1.setPosition(1);
+intakeS1.setPosition(1);
 
         double volts = laserAnalog.getVoltage();
+        // Convert voltage to distance in millimeters (linear mapping)
         double distanceMM = (volts / MAX_VOLTS) * MAX_DISTANCE_MM;
-        double distanceCM = (distanceMM) / 10;
-
-        if (distanceCM < 8)
+        if (distanceMM < 80)
             telemetry.addData("count", count);
-        if (distanceCM < 8) {
+        if (distanceMM < 80)
+        {
 
             if (sense == true) {
                 count += 1;
                 sense = false;
             }
-            if (sense == false) ;
+            if (sense == false);
 
         } else {
             sense = true;
 
 
+
         }
-
-
-        telemetry.addData("intakepower", intakepower);
+        if (count == 4)
+        {
+          intake.setPower(0);
+            telemetry.addData("Count4", "hello");
+        }
+        intake.setPower(1);
         telemetry.addData("Voltage (V)", "%.3f", volts);
         telemetry.addData("Distance (mm)", "%.1f", distanceMM);
-        telemetry.addData("count", count);
+        telemetry.addData("Count", count);
         telemetry.update();
 
 
@@ -143,26 +149,36 @@ public class AutoHiveUpGard extends LinearOpMode {
 //        straferight(0.2, 0.4);
         //  forward(0.2, 179,3);
 
+//todo dont go as far when trying to shoot for the garden try to stay closer to the wall the strafe then turn then shoot.
+      shootertest(velocity, 100000000, 6);
 
-        shootertest(velocity, 100000000, 6);
-
-        back(0.5, 125, 4);
-        turnRight(0.5, 838, 4);
-        strafeleft(0.5, 1675, 4);
-        //intake.setPower(intakepower);
-        intake.setPower(1);
-        forward(0.3, 2690, 9);
+      back(0.5,125,4);
+      turnRight(0.5,838,4);
+      strafeleft(0.5,1575,4);
+       intake.setPower(1);
+forward(0.3,2690,9);
+straferight(0.5,269,4);
+strafeleft(0.5,289,4);
+//back(0.5,269,4);
+//forward(0.5,280,4);
         sleep(1000);
         intake.setPower(0);
 
-        back(0.5, 538, 4);
-        straferight(0.5, 125, 4);
-        turnLeft(0.5, 289, 4);
-        shootertest(quick_speed_maybe, 1000000000, 4);
-        turnRight(0.5, 309, 4);
-        straferight(0.5, 3766, 9);
+//  todo      back(0.5,269,4);
+//        straferight(0.5,90,4);
+//         turnLeft(0.5,439,4);
+//todo push test
+            back(0.5,558,4);
+            straferight(0.5,125,4);
+          turnLeft(0.5,439,4);
+           // shooterside(quick_speed_maybe,1000000000,4);
+        shootertest(quick_speed_maybe,1000000000,4);
+            turnRight(0.5,359,4);
+             straferight(0.5,3766 ,9);
 
-        forward(0.5, 279, 4);
+forward(0.5,279,4);
+back(0.5,90,4);
+
 /// TODO: 2026-12-08  
 
 //        back(0.5,5918,2);
@@ -176,6 +192,7 @@ public class AutoHiveUpGard extends LinearOpMode {
 //        turnLeft(0.5,538,3);
 
 
+
 //back(0.2,538,10);
 //turnRight(119,0.2,10);
 //strafeleft(0.2,1,10);
@@ -185,7 +202,10 @@ public class AutoHiveUpGard extends LinearOpMode {
 //shootertest(quick_speed_maybe, 100000000, 7);
 
 
-        //  shootertest(velocity, 1000000000, 30);
+      //  shootertest(velocity, 1000000000, 30);
+
+
+
 
 
     }
@@ -436,7 +456,7 @@ public class AutoHiveUpGard extends LinearOpMode {
 
 //        public void Auto_flower () {
 
-    //   }
+     //   }
     public void intakevoid() {
         //todo idk if works yet.
 
@@ -446,10 +466,9 @@ public class AutoHiveUpGard extends LinearOpMode {
 
 
     }
-
     public void turnRight(double speed,
                           double ticks,
-                          double timeoutS) {
+        double timeoutS){
         int newTarget;
 
         newTarget = fLD.getCurrentPosition() + (int) (ticks);
@@ -486,10 +505,9 @@ public class AutoHiveUpGard extends LinearOpMode {
 
 
     }
-
     public void back(double speed,
-                     double ticks,
-                     double timeoutS) {
+                              double ticks,
+                              double timeoutS){
         int newTarget;
 
         newTarget = fLD.getCurrentPosition() - (int) (ticks);
@@ -526,8 +544,7 @@ public class AutoHiveUpGard extends LinearOpMode {
 
 
     }
-
-    //    public void Auto_flower_shoot_again () {
+//    public void Auto_flower_shoot_again () {
 //        //todo idk if works
 //        shooter();
 //        forward(0.4, 0.6);
@@ -557,9 +574,9 @@ public class AutoHiveUpGard extends LinearOpMode {
 //        strafeleft(0.5, 0.8);
 //        straferight(0.2, 0.4);
 //    }
-    public void forward(double speed,
-                        double ticks,
-                        double timeoutS) {
+   public void forward(double speed,
+    double ticks,
+    double timeoutS){
         int newTarget;
 
         newTarget = fLD.getCurrentPosition() + (int) (ticks);
@@ -597,10 +614,10 @@ public class AutoHiveUpGard extends LinearOpMode {
 
 
     }
-
     public void shootertest(double Velocity,
                             double ticks,
-                            double timeoutS) {
+                            double timeoutS){
+        count=0;
         int newTarget;
 
         newTarget = pollenShooter.getCurrentPosition() - (int) (ticks);
@@ -611,7 +628,37 @@ public class AutoHiveUpGard extends LinearOpMode {
 
         pollenShooter.setVelocity(Math.abs(Velocity));
         intake.setPower(0.5);
-       // intake.setPower(intakepower/2);
+sleep(3000);
+pollenServo.setPosition(1);
+
+        while (opModeIsActive() &&
+                (runtime.seconds() < timeoutS) &&
+                (pollenShooter.isBusy())) {
+            telemetry.addData("Running to Velocity", " %5d", newTarget);
+            telemetry.addData("Currently Velocity at", pollenShooter.getVelocity()*60/28);
+            telemetry.update();
+        }
+        set_all_motors_zero();
+intake.setPower(0);
+pollenServo.setPosition(0);
+
+
+    }
+
+    public void shooterside(double Velocity,
+                            double ticks,
+                            double timeoutS){
+        count=0;
+        int newTarget;
+
+        newTarget = pollenShooter.getCurrentPosition() - (int) (ticks);
+        pollenShooter.setTargetPosition(newTarget);
+
+        pollenShooter.setMode(RUN_TO_POSITION);
+        runtime.reset();
+
+        pollenShooter.setVelocity(Math.abs(Velocity));
+        intake.setPower(0.7);
         sleep(3000);
         pollenServo.setPosition(1);
 
@@ -619,7 +666,7 @@ public class AutoHiveUpGard extends LinearOpMode {
                 (runtime.seconds() < timeoutS) &&
                 (pollenShooter.isBusy())) {
             telemetry.addData("Running to Velocity", " %5d", newTarget);
-            telemetry.addData("Currently Velocity at", pollenShooter.getVelocity() * 60 / 28);
+            telemetry.addData("Currently Velocity at", pollenShooter.getVelocity()*60/28);
             telemetry.update();
         }
         set_all_motors_zero();
@@ -628,8 +675,8 @@ public class AutoHiveUpGard extends LinearOpMode {
 
 
     }
-}
 
+}
 
 
 
