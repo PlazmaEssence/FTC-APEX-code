@@ -11,6 +11,8 @@ import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
+
+@Disabled
 @Autonomous(name="red_Duncan2", group="Robot")
 public class encoderAutoRed2Duncan extends LinearOpMode {
     boolean sense = true;

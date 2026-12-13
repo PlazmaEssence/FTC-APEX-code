@@ -24,9 +24,9 @@ public class AutoHiveUpGard extends LinearOpMode {
     boolean toggle;
     // todo maybe 3500/60 * 28
 
-    double velocity = 2500 / 60 * 28;
+    double velocity = 2600 / 60 * 28;
 
-    double quick_speed_maybe = 3000 / 60 * 28;
+    double quick_speed_maybe = 2700 / 60 * 28;
 
     private AnalogInput laserAnalog;
     private Servo intakeS1 = null;
@@ -110,28 +110,29 @@ intakeS1.setPosition(1);
         double volts = laserAnalog.getVoltage();
         // Convert voltage to distance in millimeters (linear mapping)
         double distanceMM = (volts / MAX_VOLTS) * MAX_DISTANCE_MM;
-        if (distanceMM < 93)
-            telemetry.addData("count", "");
+        if (distanceMM < 80)
+            telemetry.addData("count", count);
+        if (distanceMM < 80)
+        {
 
-
-        if (distanceMM < 93) {
             if (sense == true) {
                 count += 1;
                 sense = false;
-
             }
-            if (sense == false) ;
+            if (sense == false);
 
         } else {
             sense = true;
 
-        }
 
-        if (count == 4) {
-
-        } else {
 
         }
+        if (count == 4)
+        {
+          intake.setPower(0);
+            telemetry.addData("Count4", "hello");
+        }
+        intake.setPower(1);
         telemetry.addData("Voltage (V)", "%.3f", volts);
         telemetry.addData("Distance (mm)", "%.1f", distanceMM);
         telemetry.addData("Count", count);
@@ -148,25 +149,36 @@ intakeS1.setPosition(1);
 //        straferight(0.2, 0.4);
         //  forward(0.2, 179,3);
 
-
+//todo dont go as far when trying to shoot for the garden try to stay closer to the wall the strafe then turn then shoot.
       shootertest(velocity, 100000000, 6);
 
       back(0.5,125,4);
       turnRight(0.5,838,4);
-      strafeleft(0.5,1675,4);
+      strafeleft(0.5,1575,4);
        intake.setPower(1);
 forward(0.3,2690,9);
+straferight(0.5,269,4);
+strafeleft(0.5,289,4);
+//back(0.5,269,4);
+//forward(0.5,280,4);
         sleep(1000);
         intake.setPower(0);
 
-            back(0.5,538,4);
+//  todo      back(0.5,269,4);
+//        straferight(0.5,90,4);
+//         turnLeft(0.5,439,4);
+
+            back(0.5,558,4);
             straferight(0.5,125,4);
-          turnLeft(0.5,289,4);
-            shootertest(quick_speed_maybe,1000000000,4);
-            turnRight(0.5,309,4);
+          turnLeft(0.5,439,4);
+           // shooterside(quick_speed_maybe,1000000000,4);
+        shootertest(quick_speed_maybe,1000000000,4);
+            turnRight(0.5,359,4);
              straferight(0.5,3766 ,9);
 
 forward(0.5,279,4);
+back(0.5,90,4);
+
 /// TODO: 2026-12-08  
 
 //        back(0.5,5918,2);
@@ -605,6 +617,7 @@ forward(0.5,279,4);
     public void shootertest(double Velocity,
                             double ticks,
                             double timeoutS){
+        count=0;
         int newTarget;
 
         newTarget = pollenShooter.getCurrentPosition() - (int) (ticks);
@@ -614,7 +627,7 @@ forward(0.5,279,4);
         runtime.reset();
 
         pollenShooter.setVelocity(Math.abs(Velocity));
-        intake.setPower(0.8);
+        intake.setPower(0.5);
 sleep(3000);
 pollenServo.setPosition(1);
 
@@ -628,6 +641,37 @@ pollenServo.setPosition(1);
         set_all_motors_zero();
 intake.setPower(0);
 pollenServo.setPosition(0);
+
+
+    }
+
+    public void shooterside(double Velocity,
+                            double ticks,
+                            double timeoutS){
+        count=0;
+        int newTarget;
+
+        newTarget = pollenShooter.getCurrentPosition() - (int) (ticks);
+        pollenShooter.setTargetPosition(newTarget);
+
+        pollenShooter.setMode(RUN_TO_POSITION);
+        runtime.reset();
+
+        pollenShooter.setVelocity(Math.abs(Velocity));
+        intake.setPower(0.7);
+        sleep(3000);
+        pollenServo.setPosition(1);
+
+        while (opModeIsActive() &&
+                (runtime.seconds() < timeoutS) &&
+                (pollenShooter.isBusy())) {
+            telemetry.addData("Running to Velocity", " %5d", newTarget);
+            telemetry.addData("Currently Velocity at", pollenShooter.getVelocity()*60/28);
+            telemetry.update();
+        }
+        set_all_motors_zero();
+        intake.setPower(0);
+        pollenServo.setPosition(0);
 
 
     }
