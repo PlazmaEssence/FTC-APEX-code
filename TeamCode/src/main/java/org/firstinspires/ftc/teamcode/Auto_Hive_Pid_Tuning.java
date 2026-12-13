@@ -16,7 +16,7 @@ public class Auto_Hive_Pid_Tuning  {
 
     private double encoderCMP = 28;
 //todo 37:28
-    private double gearRatio = 3;
+    private double gearRatio = 28;
 
     private double kV, kS, kp;
 //
