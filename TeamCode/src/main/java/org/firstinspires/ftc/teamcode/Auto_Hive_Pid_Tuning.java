@@ -19,7 +19,7 @@ public class Auto_Hive_Pid_Tuning  {
     private double gearRatio = 3;
 
     private double kV, kS, kp;
-
+//
     public void init(HardwareMap hwMap) {
         sR1 = hwMap.get(DcMotorEx.class, "pS");
         pollon = hwMap.get(Servo.class, "sorterN");
