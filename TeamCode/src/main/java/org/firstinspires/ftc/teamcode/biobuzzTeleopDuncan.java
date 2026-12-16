@@ -131,20 +131,10 @@ public class biobuzzTeleopDuncan extends LinearOpMode {
             } else {
                 flower.setPosition(1);
             }
-            if (gamepad2.rightBumperWasPressed()) {
-                toggle3 = !toggle3;
-            }
-            if (toggle3) {
-                intakepower = -1;
+            if (gamepad2.right_trigger > 0) {
+                intakepower = 0;
             } else {
                 intakepower = 1;
-
-            }
-            if (gamepad2.leftBumperWasPressed()) {
-                toggle4 = !toggle4;
-            }
-            if (toggle4) {
-                intakepower = 0;
             }
             if (gamepad2.left_trigger > 0) {
                 shootgate.setPosition(1);
@@ -152,7 +142,7 @@ public class biobuzzTeleopDuncan extends LinearOpMode {
             } else {
                 shootgate.setPosition(0);
             }
-            if (gamepad2.rightTriggerWasPressed()) {
+            if (gamepad2.rightBumperWasPressed()) {
                 toggle = !toggle;
             }
             if (toggle) {
