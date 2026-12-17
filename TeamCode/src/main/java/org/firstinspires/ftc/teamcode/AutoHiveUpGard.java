@@ -10,7 +10,8 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
-
+///TODO C:\Users\Marie Krieger\AndroidStudioProjects\FTC-APEX-code
+/// use to get the code dont do update project at home
 @Autonomous(name="AutoHiveUpG", group="Robot")
 
 //todo the line that is the same as the hive fram.
