@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
 
+import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
@@ -16,13 +17,14 @@ public class Auto_Hive_Pid_Tuning  {
 
     private double encoderCMP = 28;
 //todo 37:28
-    private double gearRatio = 28;
+    private double gearRatio = 1;
 
-    private double kV, kS, kp;
+    private double kV=0.13, kS, kp;
 //
     public void init(HardwareMap hwMap) {
+
         sR1 = hwMap.get(DcMotorEx.class, "pS");
-        pollon = hwMap.get(Servo.class, "sorterN");
+        pollon = hwMap.get(Servo.class, "sorterP");
         sR1.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         sR1.setDirection(DcMotorSimple.Direction.REVERSE);
 
