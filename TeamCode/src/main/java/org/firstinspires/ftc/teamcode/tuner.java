@@ -15,7 +15,7 @@ public class tuner extends OpMode {
 
         Auto_Hive_Pid_Tuning Auto_Hive_Pid_Tuning = new Auto_Hive_Pid_Tuning();
 
-        public static double kS = 0;
+        public static double kS = 0.13;
 
         double[] increments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
         int incrementIdx  = 4; //start at 0.001
