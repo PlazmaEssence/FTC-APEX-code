@@ -42,7 +42,7 @@ public class KvTunning extends OpMode {
        else if (gamepad1.b) {
            goalRPM = 28;
        }
-
+//he is somehow getting 0.048?
 
         double currentStep = increments[incrementIdx];
 
