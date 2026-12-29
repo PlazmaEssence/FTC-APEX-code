@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
-
+//THE KV IS WHAT HE GOT BTW
 public class Auto_Hive_Pid_Tuning  {
 
     private DcMotorEx sR1;
@@ -19,7 +19,8 @@ public class Auto_Hive_Pid_Tuning  {
 //todo 37:28
     private double gearRatio = 1;
 
-    private double kV=0.13, kS, kp;
+   // not 0.13 i dont think
+    private double kS=0.13, Kv = 0.000488 , kp;
 //
     public void init(HardwareMap hwMap) {
 
