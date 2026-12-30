@@ -25,14 +25,14 @@ public class AutoHiveUpGard extends LinearOpMode {
     boolean toggle;
     // todo maybe 3500/60 * 28
 
-    double velocity = 2600 / 60 * 28;
+    double velocity = Constants.ShooterConstants.TargetVelocity;
 
     double quick_speed_maybe = 2700 / 60 * 28;
 
     private AnalogInput laserAnalog;
     private Servo intakeS1 = null;
     int count = 0;
-
+//
 
     // Sensor scale: 3.3V corresponds to 1000 mm
     private static final double MAX_VOLTS = 3.3;
@@ -111,9 +111,9 @@ intakeS1.setPosition(1);
         double volts = laserAnalog.getVoltage();
         double distanceMM = (volts / MAX_VOLTS) * MAX_DISTANCE_MM;
         double distanceCM = (distanceMM) / 10;
-        if (distanceCM < 8)
+        if (distanceCM < Constants.IntakeConstants.DistanceCM)
             telemetry.addData("count", count);
-        if (distanceCM < 8) {
+        if (distanceCM < Constants.IntakeConstants.DistanceCM) {
 
             if (sense == true) {
                 count += 1;

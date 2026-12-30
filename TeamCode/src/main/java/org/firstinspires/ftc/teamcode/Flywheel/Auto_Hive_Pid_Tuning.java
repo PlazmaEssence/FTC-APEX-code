@@ -1,12 +1,13 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.Flywheel;
 
 
-import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
+
+import org.firstinspires.ftc.teamcode.Constants;
 
 //THE KV IS WHAT HE GOT BTW
 public class Auto_Hive_Pid_Tuning  {
@@ -20,7 +21,8 @@ public class Auto_Hive_Pid_Tuning  {
     private double gearRatio = 1;
 
    // not 0.13 i dont think
-    private double kS=0.13, Kv = 0.000488 , kp;
+   private double kS=0.13, Kv = 0.000488 , kp;
+
 //
     public void init(HardwareMap hwMap) {
 
