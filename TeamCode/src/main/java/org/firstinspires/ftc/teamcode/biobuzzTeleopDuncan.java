@@ -26,7 +26,6 @@ public class biobuzzTeleopDuncan extends LinearOpMode {
     GoBildaPrismDriver prism;
 
     PrismAnimations.Solid solid = new PrismAnimations.Solid(Color.GREEN);
-    PrismAnimations.RainbowSnakes rainbowSnakes = new PrismAnimations.RainbowSnakes();
     int count = 0;
     boolean sense = true;
     double intakepower = 1;
@@ -40,7 +39,6 @@ public class biobuzzTeleopDuncan extends LinearOpMode {
     private boolean toggle3 = false;
     private boolean toggle4 = false;
     private boolean toggle6 = false;
-
     private DcMotor backLeftDrive;
     private DcMotor backRightDrive;
     private DcMotor intake;
@@ -67,19 +65,9 @@ public class biobuzzTeleopDuncan extends LinearOpMode {
         shooter.setMode(RUN_USING_ENCODER);
         prism = hardwareMap.get(GoBildaPrismDriver.class,"prism");
 
-        /*
-         * Here you can customize the specifics of different animations. Each animation has its
-         * own set of parameters that you can customize to create something unique! Each animation
-         * has carefully selected default parameters. So you do not need to set each parameter
-         * for every animation!
-         */
         solid.setBrightness(100);
         solid.setStartIndex(0);
-        solid.setStopIndex(12);
-        rainbowSnakes.setNumberOfSnakes(2);
-        rainbowSnakes.setSnakeLength(3);
-        rainbowSnakes.setSpacingBetween(6);
-        rainbowSnakes.setSpeed(0.5f);
+        solid.setStopIndex(12); //todo set number in the strip -1
 
         telemetry.addData("Device ID: ", prism.getDeviceID());
         telemetry.addData("Firmware Version: ", prism.getFirmwareVersionString());
@@ -95,6 +83,7 @@ public class biobuzzTeleopDuncan extends LinearOpMode {
         telemetry.addData("Status", "Ready to run");
         telemetry.update();
         waitForStart();
+        prism.insertAndUpdateAnimation(LayerHeight.LAYER_0, solid);
         while (opModeIsActive()) {
             double volts = laserAnalog.getVoltage();
             double distanceMM = (volts / MAX_VOLTS) * MAX_DISTANCE_MM;
@@ -131,7 +120,6 @@ public class biobuzzTeleopDuncan extends LinearOpMode {
             if (distanceCM < 8)
                 telemetry.addData("count", count);
             if (distanceCM < 8) {
-
                 if (sense == true) {
                     count += 1;
                     sense = false;
@@ -140,8 +128,6 @@ public class biobuzzTeleopDuncan extends LinearOpMode {
 
             } else {
                 sense = true;
-
-
             }
             if (gamepad2.bWasPressed()) {
                 toggle2 = !toggle2;
@@ -153,6 +139,8 @@ public class biobuzzTeleopDuncan extends LinearOpMode {
             }
             if (gamepad2.right_trigger > 0) {
                 intakepower = 0;
+            } else if (gamepad2.dpad_up){
+                intakepower = -1;
             } else {
                 intakepower = 1;
             }
@@ -160,7 +148,6 @@ public class biobuzzTeleopDuncan extends LinearOpMode {
                 shootgate.setPosition(1);
                 intakepower = 0.5;
                 count = 0;
-
             } else {
                 shootgate.setPosition(0);
             }
@@ -168,7 +155,7 @@ public class biobuzzTeleopDuncan extends LinearOpMode {
                 toggle = !toggle;
             }
             if (toggle) {
-                shooter.setVelocity(2600 / 60 * 28);
+                shooter.setVelocity(2600.0 * Constants.ConversionConstants.RPMtoTICKS);
             } else {
                 shooter.setVelocity(0);
             }
@@ -176,38 +163,33 @@ public class biobuzzTeleopDuncan extends LinearOpMode {
                 telemetry.addData("Count4", "four pollen");
                 telemetry.update();
                 count = 0;
-                PrismAnimations.Solid solid = new PrismAnimations.Solid(Color.RED);
+                solid.setPrimaryColor(Color.RED);
             } else {
-                PrismAnimations.Solid solid = new PrismAnimations.Solid(Color.GREEN);
+                solid.setPrimaryColor(Color.GREEN);
             }
-
+            prism.updateAnimationFromIndex(LayerHeight.LAYER_0);
             if (count == 1) {
                 telemetry.addData("Count1", "one pollen");
                 telemetry.update();
             }
-
-
             if (count == 2) {
                 telemetry.addData("Count2", "two pollen");
                 telemetry.update();
             }
-
-
             if (count == 3) {
                 telemetry.addData("Count3", "three pollen");
                 telemetry.update();
             }
+
+            //if shooterspeed >= targetspeed
+            //solid.setPrimaryColor(Color.BLUE) // for .25 sec;
+            //flash red for.25 sec
             intake.setPower(intakepower);
-            telemetry.addLine("Press A to insert and update the created animations.");
-            telemetry.addLine("Press X to clear current animations.");
-            telemetry.addLine("Press D-Pad Down to save current animations to Artboard #0");
-            telemetry.addLine();
             telemetry.addData("Run Time (Hours): ",prism.getRunTime(TimeUnit.HOURS));
             telemetry.addData("Run Time (Minutes): ",prism.getRunTime(TimeUnit.MINUTES));
             telemetry.addData("Number of LEDS: ", prism.getNumberOfLEDs());
             telemetry.addData("Current FPS: ", prism.getCurrentFPS());
             telemetry.update();
-            prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_0, solid);
         }
     }
 }
