@@ -16,8 +16,7 @@ public class PrismTest {
     public class GoBildaPrismExample extends LinearOpMode {
 
         GoBildaPrismDriver prism;
-
-        PrismAnimations.Solid solid = new PrismAnimations.Solid(Color.GREEN);
+        PrismAnimations.Solid solid = new PrismAnimations.Solid(Color.BLUE);
         PrismAnimations.RainbowSnakes rainbowSnakes = new PrismAnimations.RainbowSnakes();
 
         @Override
@@ -38,11 +37,6 @@ public class PrismTest {
             solid.setStartIndex(0);
             solid.setStopIndex(12);
 
-            rainbowSnakes.setNumberOfSnakes(2);
-            rainbowSnakes.setSnakeLength(3);
-            rainbowSnakes.setSpacingBetween(6);
-            rainbowSnakes.setSpeed(0.5f);
-
             telemetry.addData("Device ID: ", prism.getDeviceID());
             telemetry.addData("Firmware Version: ", prism.getFirmwareVersionString());
             telemetry.addData("Hardware Version: ", prism.getHardwareVersionString());
@@ -55,6 +49,7 @@ public class PrismTest {
 
             // run until the end of the match (driver presses STOP)
             while (opModeIsActive()) {
+                PrismAnimations.Solid solid = new PrismAnimations.Solid(Color.BLUE);
 
 
                 if(gamepad1.aWasPressed()){

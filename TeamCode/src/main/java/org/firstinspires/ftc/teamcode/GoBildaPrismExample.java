@@ -77,7 +77,7 @@ public class GoBildaPrismExample extends LinearOpMode {
         prism = hardwareMap.get(GoBildaPrismDriver.class,"prism");
 
         /*
-         * Here you can customize the specifics of different animations. Each animation has it's
+         * Here you can customize the specifics of different animations. Each animation has its
          * own set of parameters that you can customize to create something unique! Each animation
          * has carefully selected default parameters. So you do not need to set each parameter
          * for every animation!
@@ -85,7 +85,6 @@ public class GoBildaPrismExample extends LinearOpMode {
         solid.setBrightness(100);
         solid.setStartIndex(0);
         solid.setStopIndex(12);
-
         rainbowSnakes.setNumberOfSnakes(2);
         rainbowSnakes.setSnakeLength(3);
         rainbowSnakes.setSpacingBetween(6);
