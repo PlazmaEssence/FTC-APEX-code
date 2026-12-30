@@ -26,6 +26,7 @@ public class biobuzzTeleopDuncan extends LinearOpMode {
     GoBildaPrismDriver prism;
 
     PrismAnimations.Solid solid = new PrismAnimations.Solid(Color.GREEN);
+    PrismAnimations.RainbowSnakes rainbowSnakes = new PrismAnimations.RainbowSnakes();
     int count = 0;
     boolean sense = true;
     double intakepower = 1;
@@ -65,6 +66,14 @@ public class biobuzzTeleopDuncan extends LinearOpMode {
         shooter.setMode(RUN_USING_ENCODER);
         prism = hardwareMap.get(GoBildaPrismDriver.class,"prism");
 
+        rainbowSnakes.setNumberOfSnakes(2);
+        rainbowSnakes.setSnakeLength(3);
+        rainbowSnakes.setSpacingBetween(6);
+        rainbowSnakes.setSpeed(0.5f);
+        rainbowSnakes.setBrightness(100);
+        rainbowSnakes.setStartIndex(0);
+        rainbowSnakes.setStopIndex(12);
+
         solid.setBrightness(100);
         solid.setStartIndex(0);
         solid.setStopIndex(12); //todo set number in the strip -1
@@ -83,7 +92,11 @@ public class biobuzzTeleopDuncan extends LinearOpMode {
         telemetry.addData("Status", "Ready to run");
         telemetry.update();
         waitForStart();
+
+        PrismAnimations.AnimationBase currentLights = null; //todo
+
         prism.insertAndUpdateAnimation(LayerHeight.LAYER_0, solid);
+        prism.insertAndUpdateAnimation(GoBildaPrismDriver.LayerHeight.LAYER_1,rainbowSnakes);
         while (opModeIsActive()) {
             double volts = laserAnalog.getVoltage();
             double distanceMM = (volts / MAX_VOLTS) * MAX_DISTANCE_MM;
@@ -182,8 +195,7 @@ public class biobuzzTeleopDuncan extends LinearOpMode {
             }
 
             //if shooterspeed >= targetspeed
-            //solid.setPrimaryColor(Color.BLUE) // for .25 sec;
-            //flash red for.25 sec
+            //
             intake.setPower(intakepower);
             telemetry.addData("Run Time (Hours): ",prism.getRunTime(TimeUnit.HOURS));
             telemetry.addData("Run Time (Minutes): ",prism.getRunTime(TimeUnit.MINUTES));
