@@ -7,12 +7,12 @@ public class Constants {
     }
 
     public static class ShooterConstants {
-        public static double TargetVelocity = 2600 * ConversionConstants.RPMtoTICKS; // 2600 rpm in ticks
+        public static double TargetVelocity = 2600 / 60 * 28;
     }
 
-    public static class ConversionConstants {
-        public static double RPMtoTICKS = 28.0/60.0; //converts rpm to ticks when multiplied
+public  static  class limelightConstants{
+        public static int GREEN_MIN_TAGS= 4;
+        public static int YELLOW_MIN_TAGS= 2;
     }
-
 
 }
